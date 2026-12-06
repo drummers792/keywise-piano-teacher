@@ -1,6 +1,10 @@
 # Keywise Piano Teacher
 
-A self-contained browser piano teacher with public-domain songs, genre choices, touch input, MIDI input, scoring, and a four-stage difficulty transition.
+A self-contained browser piano teacher with structured beginner lessons, guided exercises, public-domain songs, touch input, microphone listening, MIDI input, scoring, progress tracking, and a four-stage song difficulty transition.
+
+## Tutor structure
+
+Keywise opens at a menu with **Home**, **Lessons**, **Songs**, and **Progress**. Lessons contain short reading steps, guided playing exercises, and pass thresholds. Song practice uses the public-domain library and unlockable difficulty stages. Progress is stored locally in the browser.
 
 ## Run it
 
