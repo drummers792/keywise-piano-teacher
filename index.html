@@ -37,7 +37,7 @@ main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
 .wkey{position:absolute;top:0;bottom:0;background:linear-gradient(#fffdf8,#e7e0d2);border:1px solid #8f897d;border-radius:0 0 7px 7px;color:#4b4a48;font-size:11px;font-weight:850;display:flex;align-items:end;justify-content:center;padding-bottom:5px;z-index:1}.bkey{position:absolute;top:0;height:61%;background:linear-gradient(#262835,#05060a);border:1px solid #000;border-radius:0 0 6px 6px;color:#bbb;font-size:9px;display:flex;align-items:end;justify-content:center;padding-bottom:4px;z-index:2}.keyhit{background:linear-gradient(#ffd985,#f2a950)!important;color:#241405!important}.keytarget{box-shadow:inset 0 -8px 0 var(--teal)}.keytarget.bkey{box-shadow:inset 0 -8px 0 var(--teal)}
 .footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;gap:10px}.footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .progress{height:5px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:.25s width}
-.notice{display:none;margin-top:8px;color:#ffe6a8;font-size:12px;line-height:1.35}.notice.show{display:block}
+.notice{display:none;margin-top:8px;color:#ffe6a8;font-size:12px;line-height:1.35}.notice.show{display:block}.setup{margin-top:10px;background:#ffffff0c;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--muted);font-size:12px}.setup summary{cursor:pointer;color:var(--teal);font-weight:850}.setup ol{margin:7px 0 0 18px;padding:0}.setup li{margin:5px 0}.setup a{color:var(--gold)}
 @media(max-width:950px){body{overflow:auto}.app{height:auto;min-height:100%;grid-template-rows:auto auto auto auto auto}.controls{grid-template-columns:1fr}main{grid-template-columns:1fr}.side{order:2}.lesson{overflow:visible}.stage{min-height:330px;order:1}.keysWrap{position:sticky;bottom:0;z-index:5}.keys{height:132px}header{align-items:flex-start}.conn{max-width:55%}.pill{display:none}}
 </style>
 </head>
@@ -67,7 +67,7 @@ main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
       <div class="metric"><b id="notes">0/0</b><span>notes</span></div>
       <div class="metric"><b id="levelName">1</b><span>level</span></div>
     </div><div class="progress"><div class="bar" id="bar"></div></div></div>
-    <div class="card lesson"><h2 id="songTitle"></h2><p id="songInfo"></p><p id="instruction"></p><div class="tip" id="tip"></div><div class="notice" id="iosNotice"><b>iPad note:</b> Safari does not normally expose Bluetooth MIDI to web pages. This page will detect support automatically. If MIDI is unavailable, use the touch keyboard here, or open the page in a browser/helper app that supports Web MIDI or BLE MIDI.</div></div>
+    <div class="card lesson"><h2 id="songTitle"></h2><p id="songInfo"></p><p id="instruction"></p><div class="tip" id="tip"></div><details class="setup"><summary>iPad + piano keyboard setup</summary><ol><li>Install <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Bluefy — Web BLE Browser</a> on the iPad. Ordinary Safari cannot use Bluetooth MIDI from web pages.</li><li>Open this GitHub Pages address in Bluefy.</li><li>Put the piano keyboard in Bluetooth-MIDI pairing mode, then tap <b>Bluetooth MIDI</b> above and choose the keyboard.</li><li>Play a key. The MIDI status should change to show the note Keywise heard.</li></ol></details><div class="notice" id="iosNotice"><b>Connection help:</b> if the keyboard does not appear, confirm it supports standard Bluetooth MIDI (BLE MIDI) and is not already connected to another app or device. USB-only keyboards need the Windows/USB path instead.</div></div>
   </aside>
   <section class="card stage"><canvas id="canvas"></canvas><div class="banner"><div class="bigNote" id="bigNote">Ready</div><div class="feedback" id="feedback">Choose a song</div></div></section>
 </main>
@@ -120,7 +120,7 @@ function buildAll(){buildGenres();buildSongs();buildLevels();startLesson()}
 songSelect.onchange=()=>{songIndex=Number(songSelect.value);startLesson()};
 function expand(s){let out=[],t=0;s.notes.forEach(x=>{out.push({...x,start:t,end:t+x.beats});t+=x.beats});return out}
 let events=[];
-function startLesson(){song=songList()[songIndex];events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=performance.now();songTitle.textContent=song.title;songInfo.textContent=`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;levelName.textContent=levelIndex+1;const L=LEVELS[levelIndex];instruction.textContent=L.wait?'Play the glowing note when you are ready. The lesson waits for you — accuracy matters more than speed.':'Follow the notes as they reach the gold line. Stay relaxed and keep a steady pulse.';tip.textContent=levelIndex==0?'Tip: use your right hand and curve your fingers. On a phone or iPad you can tap the piano keys below.':levelIndex==1?'Tip: say the rhythm aloud before playing: short-short-long is easier than guessing.':levelIndex==2?'Tip: look one note ahead rather than staring at your fingers.':'Tip: keep the melody singing. Finish the song cleanly to unlock the next transition.';feedback.textContent='Begin when ready';feedback.className='feedback';updateHud();draw();}
+function startLesson(){buildLevels();song=songList()[songIndex];events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=performance.now();songTitle.textContent=song.title;songInfo.textContent=`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;levelName.textContent=levelIndex+1;const L=LEVELS[levelIndex];instruction.textContent=L.wait?'Play the glowing note when you are ready. The lesson waits for you — accuracy matters more than speed.':'Follow the notes as they reach the gold line. Stay relaxed and keep a steady pulse.';tip.textContent=levelIndex==0?'Tip: use your right hand and curve your fingers. On a phone or iPad you can tap the piano keys below.':levelIndex==1?'Tip: say the rhythm aloud before playing: short-short-long is easier than guessing.':levelIndex==2?'Tip: look one note ahead rather than staring at your fingers.':'Tip: keep the melody singing. Finish the song cleanly to unlock the next transition.';feedback.textContent='Begin when ready';feedback.className='feedback';updateHud();draw();}
 function updateHud(){notes.textContent=`${pos}/${events.length}`;bar.style.width=(100*pos/events.length)+'%';acc.textContent=attempts?Math.round(100*hits/attempts)+'%':'—';$('#streak').textContent=streak}
 function current(){return events[pos]}
 function noteInRange(){return events.every(e=>e.note>=48&&e.note<=83)}
@@ -147,15 +147,38 @@ function round(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function playTone(m){if(!audio)return;const t=audio.currentTime,f=440*Math.pow(2,(m-69)/12);const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+1.4);const o=audio.createOscillator(),o2=audio.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=audio.createGain();g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(audio.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
 soundBtn.onclick=()=>{if(!audio)audio=new(window.AudioContext||webkitAudioContext)();audio.resume();soundBtn.textContent='Sound on';playTone(60)};
 function midiStatus(msg){$('#midiStatus').textContent='MIDI: '+msg}
-async function connectBluetoothMidi(){const SERVICE='03b80e5a-ede8-4b33-a751-6ce34ec4c700',CHAR='7772e5db-3868-4112-a1a9-f2669d106bf3';if(!navigator.bluetooth)throw new Error('Web Bluetooth unavailable');const dev=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}],optionalServices:[SERVICE]});const server=await dev.gatt.connect();const svc=await server.getPrimaryService(SERVICE);const ch=await svc.getCharacteristic(CHAR);await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',ev=>parseBleMidi(new Uint8Array(ev.target.value.buffer)));midiStatus('Bluetooth connected')}
-function parseBleMidi(a){for(let i=0;i<a.length-2;i++){const st=a[i]&0xf0;if((st==0x90||st==0x80)&&a[i+1]<128&&a[i+2]<128){if(st==0x90&&a[i+2]>0)handleInput(a[i+1])}}}
+async function connectBluetoothMidi(){const SERVICE='03b80e5a-ede8-4b33-a751-6ce34ec4c700',CHAR='7772e5db-3868-4112-a1a9-f2669d106bf3';if(!navigator.bluetooth)throw new Error('Web Bluetooth unavailable');const dev=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}],optionalServices:[SERVICE]});dev.addEventListener('gattserverdisconnected',()=>midiStatus('Bluetooth disconnected'));const server=await dev.gatt.connect();const svc=await server.getPrimaryService(SERVICE);const ch=await svc.getCharacteristic(CHAR);await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',ev=>parseBleMidi(new Uint8Array(ev.target.value.buffer)));midiStatus('Bluetooth connected — play a key')}
+function parseBleMidi(a){
+  // BLE MIDI packets begin with a header byte, then timestamped MIDI messages.
+  // Only channel voice messages are needed here; note-on events drive the lesson.
+  let i=1,running=0;
+  const dataLen=st=>{const t=st&0xf0;if(t==0xc0||t==0xd0)return 1;if(t>=0x80&&t<=0xe0)return 2;if(st>=0xf8)return 0;if(st==0xf1||st==0xf3)return 1;if(st==0xf2)return 2;return -1};
+  const readMessage=st=>{
+    const len=dataLen(st);if(len<0||i+len>a.length)return false;
+    const d=a.slice(i,i+len);i+=len;
+    if((st&0xf0)==0x90&&len==2&&d[1]>0){handleInput(d[0]);midiStatus('Bluetooth heard '+nm(d[0]))}
+    return true
+  };
+  while(i<a.length){
+    if(!(a[i]&0x80)){if(!running||!readMessage(running))break;continue}
+    let status=0;
+    // Tolerate non-standard packets that omit the timestamp before a note status.
+    if((a[i]&0xf0)==0x90&&i+2<a.length&&a[i+1]<128&&a[i+2]<128){status=a[i++];running=status}
+    else{
+      i++; // timestamp byte
+      if(i>=a.length)break;
+      if(a[i]&0x80){status=a[i++];running=status}else if(running)status=running;else break
+    }
+    if(!readMessage(status))break
+  }
+}
 async function connectWebMidi(){if(!navigator.requestMIDIAccess)throw new Error('Web MIDI unavailable');midiAccess=await navigator.requestMIDIAccess({sysex:false});const inputs=[...midiAccess.inputs.values()];if(!inputs.length)throw new Error('No MIDI inputs found');inputs.forEach(inp=>inp.onmidimessage=e=>{const [st,note,vel]=e.data;if((st&0xf0)==0x90&&vel>0)handleInput(note)});midiAccess.onstatechange=()=>{const live=[...midiAccess.inputs.values()];if(live.length){midiStatus(live[0].name||'connected')}};midiStatus(inputs[0].name||'connected')}
 async function connectKind(kind){
   try{
     midiStatus('connecting…');
     if(kind=='ble')await connectBluetoothMidi();else await connectWebMidi();
   }catch(e){
-    midiStatus('unavailable');iosNotice.classList.add('show');feedback.textContent=kind=='ble'?'Bluetooth MIDI unavailable — try Windows/USB MIDI':'System MIDI unavailable — touch mode is ready';feedback.className='feedback bad'
+    midiStatus('unavailable');iosNotice.classList.add('show');feedback.textContent=kind=='ble'?'Bluetooth MIDI unavailable — see iPad setup below':'System MIDI unavailable — touch mode is ready';feedback.className='feedback bad'
   }
 }
 bleBtn.onclick=()=>connectKind('ble');

@@ -8,8 +8,16 @@ Open `index.html` in a browser, or serve the folder from any static host such as
 
 ## MIDI support
 
-### iPad
-Safari on iPadOS generally does not expose Bluetooth MIDI or Web MIDI to ordinary web pages. The app detects this and falls back to its touch keyboard. A native iPad wrapper/helper app would be needed for dependable direct Bluetooth MIDI on iPad.
+### iPad + piano keyboard
+Ordinary Safari on iPadOS does not expose Bluetooth MIDI or Web MIDI to web pages. Use **Bluefy — Web BLE Browser**, which implements Web Bluetooth on iPad.
+
+1. Install [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055).
+2. Open the GitHub Pages URL in Bluefy.
+3. Put the piano keyboard into Bluetooth-MIDI pairing mode.
+4. Tap **Bluetooth MIDI** in Keywise and choose the keyboard.
+5. Play a key; the MIDI status should say which note Keywise heard.
+
+The keyboard must support standard Bluetooth MIDI (BLE MIDI). If it only has USB MIDI, use the Windows laptop fallback below or a compatible USB/MIDI interface.
 
 ### Windows laptop fallback
 Use Microsoft Edge or Chrome.
