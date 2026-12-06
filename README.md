@@ -4,12 +4,17 @@ A self-contained browser piano teacher with public-domain songs, genre choices, 
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder from any static host such as GitHub Pages. No build step or network dependency is required.
+Open `https://drummers792.github.io/keywise-piano-teacher/` once GitHub Pages is enabled, or open `index.html` in a browser. No build step or network dependency is required.
 
-## MIDI support
+## Input and connection
 
-### iPad + piano keyboard
-Ordinary Safari on iPadOS does not expose Bluetooth MIDI or Web MIDI to web pages. Use **Bluefy — Web BLE Browser**, which implements Web Bluetooth on iPad.
+### iPad HTML-only microphone mode
+No extra app is required. Open the GitHub Pages URL in ordinary Safari, tap **Listen with mic**, and allow microphone access. Put the iPad near the piano keyboard, turn the keyboard volume up, and play one clear note at a time.
+
+Keywise uses browser pitch recognition and is octave-tolerant in early lessons. Microphone mode is best for the slower note-by-note levels in a quiet room; exact Bluetooth/USB MIDI remains better for fast scrolling pieces.
+
+### Optional iPad Bluetooth MIDI path
+Ordinary Safari on iPadOS does not expose Bluetooth MIDI or Web MIDI to web pages. If exact MIDI is preferred later, **Bluefy — Web BLE Browser** can provide Web Bluetooth on iPad:
 
 1. Install [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055).
 2. Open the GitHub Pages URL in Bluefy.
