@@ -164,6 +164,7 @@ let genre='children',songIndex=0,levelIndex=0,unlocked={children:1,folk:1,classi
 let song=null,pos=0,hits=0,attempts=0,streak=0,flowStart=0,active=false,midiAccess=null,audio=null;
 let micStream=null,micAnalyser=null,micTimer=null,micBuf=null,micHeldPc=null,micMisses=0,micCandidatePc=null,micCandidateCount=0;
 let courseProgress={},menuTab='home',selectedLessonId=null,selectedInfoStep=null,activity={type:'song'},lastResult=0;
+let errorCounts={},targetMistakes=0,firstTryHits=0,adaptiveHelp=false,pendingRepair=null;
 const pressed=new Set();
 function songList(){return LIB[genre].songs}
 function loadUnlock(){try{unlocked={...unlocked,...JSON.parse(localStorage.keywiseUnlock||'{}')}}catch(e){}}
@@ -180,7 +181,7 @@ function startPlayer(item,act){
   activity=act;
   if(act.type=='lesson')levelIndex=0;
   document.body.classList.toggle('lesson-playing',act.type=='lesson');
-  buildLevels();song=item;events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=0;
+  buildLevels();song=item;events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=0;errorCounts={};targetMistakes=0;firstTryHits=0;adaptiveHelp=false;
   const L=LEVELS[levelIndex];
   songTitle.textContent=act.type=='lesson'?act.step.title:song.title;
   songInfo.textContent=act.type=='lesson'?`${act.lesson.title} · step ${act.stepIndex+1} of ${act.lesson.steps.length} · pass at ${act.pass||80}%`:`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;
@@ -219,7 +220,7 @@ function renderMenu(){
 }
 function renderHome(){
   const t=courseTotals(),next=nextLesson();
-  return`<div class="menuHero"><h1>Learn piano one clear step at a time</h1><p>Keywise now works as a structured tutor: read a short idea, practise a guided exercise, then pass a playing test. Use the microphone in ordinary Safari, the touch keyboard, or MIDI where available.</p><div class="menuActions"><button class="btn good" data-action="openLesson" data-id="${next.id}">Continue: ${next.title}</button><button class="btn alt" data-action="tab" data-tab="songs">Practise songs</button></div><div class="miniStats"><div class="metric"><b>${t.done}/${t.lessons}</b><span>lessons complete</span></div><div class="metric"><b>${t.stepsDone}/${t.steps}</b><span>steps complete</span></div><div class="metric"><b>${Object.keys(unlocked).reduce((a,g)=>a+unlocked[g],0)}</b><span>song levels unlocked</span></div><div class="metric"><b>${micStream?'On':'Off'}</b><span>microphone</span></div></div></div><div class="menuGrid"><div class="menuCard"><h3>Structured lessons</h3><p>Short teaching steps with locked progression, guided exercises, and pass thresholds.</p><button class="btn" data-action="tab" data-tab="lessons">Open lessons</button></div><div class="menuCard"><h3>Song practice</h3><p>Choose public-domain songs by genre and use the four-stage difficulty transition.</p><button class="btn" data-action="tab" data-tab="songs">Open songs</button></div><div class="menuCard"><h3>Progress</h3><p>See completed lesson steps, remaining units, and song difficulty unlocks.</p><button class="btn" data-action="tab" data-tab="progress">View progress</button></div></div>`
+  return`<div class="menuHero"><h1>Learn piano one clear step at a time</h1><p>Keywise works as an adaptive tutor: read a short idea, practise a guided exercise, and let it build repair drills around the notes that caused trouble. Use the microphone in ordinary Safari, the touch keyboard, or MIDI where available.</p><div class="menuActions"><button class="btn good" data-action="openLesson" data-id="${next.id}">Continue: ${next.title}</button><button class="btn alt" data-action="tab" data-tab="songs">Practise songs</button></div><div class="miniStats"><div class="metric"><b>${t.done}/${t.lessons}</b><span>lessons complete</span></div><div class="metric"><b>${t.stepsDone}/${t.steps}</b><span>steps complete</span></div><div class="metric"><b>${Object.keys(unlocked).reduce((a,g)=>a+unlocked[g],0)}</b><span>song levels unlocked</span></div><div class="metric"><b>${micStream?'On':'Off'}</b><span>microphone</span></div></div></div><div class="menuGrid"><div class="menuCard"><h3>Structured lessons</h3><p>Adaptive teaching steps with locked progression, guided exercises, repair drills, and mastery thresholds.</p><button class="btn" data-action="tab" data-tab="lessons">Open lessons</button></div><div class="menuCard"><h3>Song practice</h3><p>Choose public-domain songs by genre and use the four-stage difficulty transition.</p><button class="btn" data-action="tab" data-tab="songs">Open songs</button></div><div class="menuCard"><h3>Progress</h3><p>See completed lesson steps, remaining units, and song difficulty unlocks.</p><button class="btn" data-action="tab" data-tab="progress">View progress</button></div></div>`
 }
 function renderLessonList(){
   return COURSE.map((u,ui)=>`<div class="unit card"><div class="unitHead"><h2>${u.unit}</h2><span>${u.desc}</span></div>${u.lessons.map(l=>{const done=lessonDone(l),count=lessonCount(l);return`<button class="lessonRow" data-action="openLesson" data-id="${l.id}"><span class="badge${done?' done':''}">${done?'✓':count+'/'+l.steps.length}</span><span class="rowMain"><b>${l.title}</b><span>${l.goal}</span></span><span class="rowAction">${done?'Review':count?'Continue':'Start'}</span></button>`}).join('')}</div>`).join('')
@@ -240,22 +241,68 @@ function renderProgress(){
   const songs=Object.entries(LIB).map(([gid,g])=>`<div class="metric"><b>${unlocked[gid]||1}/4</b><span>${g.label} difficulty</span></div>`).join('');
   return`<div class="menuHero"><h1>Your progress</h1><p>Progress is stored locally on this iPad/browser. Passing exercises unlocks the next step inside each lesson.</p><div class="miniStats"><div class="metric"><b>${t.done}/${t.lessons}</b><span>lessons complete</span></div><div class="metric"><b>${t.stepsDone}/${t.steps}</b><span>steps complete</span></div><div class="metric"><b>${Math.round(100*t.stepsDone/t.steps)||0}%</b><span>course progress</span></div><div class="metric"><b>${Object.values(courseProgress).filter(x=>x.done).length}</b><span>badges earned</span></div></div></div><div class="menuGrid">${units}</div><div class="unit card"><div class="unitHead"><h2>Song difficulty unlocks</h2><span>Higher stages unlock at 85% accuracy</span></div><div class="scoregrid">${songs}</div></div>`
 }
+function weaknessList(){return Object.entries(errorCounts).map(([m,c])=>({m:Number(m),c})).sort((a,b)=>b.c-a.c)}
+function firstTryRate(){return events.length?Math.round(100*firstTryHits/events.length):0}
+function buildRepairDrill(){
+  const weak=weaknessList().slice(0,2);if(!weak.length)return null;
+  const notes=[];
+  weak.forEach(({m})=>{
+    const idx=Math.max(0,events.findIndex(e=>e.note==m));
+    const before=events[Math.max(0,idx-1)].note,after=events[Math.min(events.length-1,idx+1)].note;
+    [before,m,after,m].forEach(note=>notes.push({note,beats:1}))
+  });
+  const names=weak.map(x=>nm(x.m)).join(' and ');
+  return{title:'Repair drill: '+names,notes:notes.slice(0,12),instruction:`Keywise noticed ${names} causing trouble. Play this shorter pattern slowly three times in your head before touching the keys: prepare, play, release. The goal is confident accuracy, not speed.`}
+}
 function renderStepResult(){
   if(activity.type!='lesson')return renderHome();
-  const l=activity.lesson,st=activity.step,pass=(activity.pass||80),passed=lastResult>=pass,complete=lessonDone(l);
-  return`<div class="card resultBox"><div class="score">${lastResult}%</div><h1>${passed?(complete?'Lesson complete':'Step complete'):'Keep practising'}</h1><p style="color:var(--muted)">${st.title} · target ${pass}%${passed?(complete?'. You completed every step in this lesson.':'. The next step is now unlocked.'):'. Slow down, repeat the exercise, and try for the target again.'}</p><div class="menuActions"><button class="btn good" data-action="retryStep">Repeat exercise</button><button class="btn" data-action="resultContinue">${complete?'Review lesson':'Continue lesson'}</button><button class="btn alt" data-action="tab" data-tab="songs">Practice songs</button></div></div>`
+  const l=activity.lesson,st=activity.step,pass=(activity.pass||80),passed=lastResult>=pass,complete=lessonDone(l),weak=weaknessList(),first=firstTryRate();
+  const weakText=weak.length?`Weak spot${weak.length>1?'s':''}: ${weak.slice(0,3).map(x=>nm(x.m)).join(', ')}.`:'No repeated weak spots detected.';
+  let title,body;
+  if(activity.remedial){
+    title=passed?'Weak spots repaired':'Repair drill needs another pass';
+    body=passed?'The original step is now complete. You can continue the lesson with the weak notes reinforced.':'Stay with this shorter pattern. It is better to fix the weak movement now than repeat the whole exercise blindly.'
+  }else if(passed){
+    title=complete?'Lesson complete':'Step complete';
+    body=`First-try accuracy ${first}%. ${weakText}${pendingRepair?' A short booster drill is ready if you want to strengthen it before moving on.':''}`
+  }else{
+    title='Keywise has adapted the practice';
+    body=`First-try accuracy ${first}%. ${weakText}${pendingRepair?' Start with the shorter repair drill, then return to the full exercise.':'Repeat the exercise slowly and aim for the target.'}`
+  }
+  return`<div class="card resultBox"><div class="score">${lastResult}%</div><h1>${title}</h1><p style="color:var(--muted)">${st.title} · target ${pass}%. ${body}</p><div class="menuActions">${pendingRepair?`<button class="btn good" data-action="startRepair">${activity.remedial?'Repeat repair drill':'Start repair drill'}</button>`:''}<button class="btn alt" data-action="retryStep">Repeat exercise</button><button class="btn" data-action="resultContinue">${complete?'Review lesson':'Continue lesson'}</button><button class="btn alt" data-action="tab" data-tab="songs">Practice songs</button></div></div>`
 }
 function startLessonExercise(l,st,i){
   const item={title:st.title,notes:st.notes,instruction:st.instruction};
   startPlayer(item,{type:'lesson',lesson:l,step:st,stepIndex:i,pass:st.pass||80})
 }
+function startRepairDrill(){
+  if(!pendingRepair)return;
+  startPlayer({title:pendingRepair.title,notes:pendingRepair.notes,instruction:pendingRepair.instruction},{type:'lesson',lesson:pendingRepair.lesson,step:{title:pendingRepair.title},stepIndex:pendingRepair.stepIndex,pass:80,remedial:true})
+}
 function openStepResult(accuracy){
   lastResult=accuracy;
-  if(accuracy>=(activity.pass||80))markStepDone(activity.lesson,activity.stepIndex);
+  const pass=activity.pass||80,weak=weaknessList();
+  if(activity.remedial){
+    if(accuracy>=pass)markStepDone(activity.lesson,activity.stepIndex);
+    pendingRepair=null
+  }else{
+    if(accuracy>=pass)markStepDone(activity.lesson,activity.stepIndex);
+    const significant=weak.some(x=>x.c>=2)||accuracy<90;
+    const drill=weak.length&&(accuracy<pass||significant)?buildRepairDrill():null;
+    pendingRepair=drill?{...drill,lesson:activity.lesson,stepIndex:activity.stepIndex,required:accuracy<pass}:null
+  }
   openMenu('result')
 }
-function correct(midi){if(!active)return;attempts++;hits++;streak++;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
-function wrong(midi){if(!active)return;attempts++;streak=0;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=`That was ${nm(midi)} — try ${nm(current().note)}`;feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()}
+function correct(midi){if(!active)return;if(targetMistakes==0)firstTryHits++;targetMistakes=0;attempts++;hits++;streak++;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
+function wrong(midi){
+  if(!active)return;
+  const target=current().note,diff=Math.abs(midi-target),direction=midi>target?'lower':'higher';
+  attempts++;streak=0;targetMistakes++;errorCounts[target]=(errorCounts[target]||0)+1;
+  if(targetMistakes>=2){adaptiveHelp=true;tip.textContent=`Adaptive help: stop and find ${nm(target)} before playing. Compare it with the nearest black-key group, then play it slowly once.`}
+  pressed.add(midi);if(!micStream)playTone(midi);
+  feedback.textContent=`That was ${nm(midi)} — target ${nm(target)} is ${diff} semitone${diff==1?'':'s'} ${direction}`;
+  feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()
+}
 function finish(){
   active=false;const accuracy=attempts?Math.round(100*hits/attempts):0;
   feedback.textContent=`Finished · ${accuracy}% accuracy`;feedback.className='feedback good';bigNote.textContent='Bravo';
@@ -335,18 +382,18 @@ function autoCorrelate(buf,sampleRate){
 function keyboardBuild(){const keys=$('#keys');keys.innerHTML='';const whites=[];for(let m=48;m<=83;m++)if(![1,3,6,8,10].includes(m%12))whites.push(m);const ww=100/whites.length;whites.forEach((m,i)=>{const k=document.createElement('div');k.className='wkey';k.dataset.midi=m;k.style.left=i*ww+'%';k.style.width=ww+'%';k.textContent=m==60?'C4':(m%12==0?nm(m):'');keys.appendChild(k)});for(let m=48;m<=83;m++)if([1,3,6,8,10].includes(m%12)){const before=whites.filter(x=>x<m).length;const b=document.createElement('div');b.className='bkey';b.dataset.midi=m;b.style.left=(before*ww-ww*.29)+'%';b.style.width=ww*.58+'%';keys.appendChild(b)}
 keys.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-midi]');if(el)handleInput(Number(el.dataset.midi))});}
 let k;keyboardBuild();
-function markKeys(){document.querySelectorAll('[data-midi]').forEach(el=>{const m=Number(el.dataset.midi);el.classList.toggle('keyhit',pressed.has(m));el.classList.toggle('keytarget',active&&LEVELS[levelIndex].hints&&current()&&m===current().note)})}
+function markKeys(){document.querySelectorAll('[data-midi]').forEach(el=>{const m=Number(el.dataset.midi);el.classList.toggle('keyhit',pressed.has(m));el.classList.toggle('keytarget',active&&(LEVELS[levelIndex].hints||adaptiveHelp)&&current()&&m===current().note)})}
 setInterval(markKeys,80);
 setInterval(()=>{
   if(!active||LEVELS[levelIndex].wait||!current()||!flowStart)return;
   const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=(performance.now()-flowStart)/1000;
-  if(now-current().start*beat>.55){attempts++;streak=0;pos++;feedback.textContent=`Missed ${nm(events[pos-1].note)}`;feedback.className='feedback bad';if(pos>=events.length)finish();else updateHud()}
+  if(now-current().start*beat>.55){const missed=current().note;errorCounts[missed]=(errorCounts[missed]||0)+1;attempts++;streak=0;pos++;feedback.textContent=`Missed ${nm(events[pos-1].note)}`;feedback.className='feedback bad';if(pos>=events.length)finish();else updateHud()}
 },100);
 document.addEventListener('keydown',e=>{const map={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75,';':76};if(map[e.key]&&!e.repeat)handleInput(map[e.key])});
 const canvas=$('#canvas'),ctx=canvas.getContext('2d');
 function resize(){const r=canvas.parentElement.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}new ResizeObserver(resize).observe(canvas.parentElement);resize();
 function pitchY(m,h){const min=55,max=80;return h*.12+(max-m)/(max-min)*h*.65}
-function draw(){requestAnimationFrame(draw);const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;ctx.clearRect(0,0,w,h);if(!events.length)return;ctx.fillStyle='#0d1020';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff12';for(let i=0;i<7;i++){const y=h*.14+i*h*.105;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=flowStart?(performance.now()-flowStart)/1000/beat:0;const scale=w*.12, goldX=w*.28;ctx.strokeStyle='#f4c866';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(goldX,0);ctx.lineTo(goldX,h);ctx.stroke();events.forEach((e,i)=>{let x;if(L.wait){x=goldX+(e.start-events[pos].start)*scale*.75}else{x=goldX+(e.start-now)*scale}if(x<-80||x>w+80)return;const y=pitchY(e.note,h), ww=Math.max(16,e.beats*scale*.8);ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();if(L.labels||i==pos){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}});markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')}
+function draw(){requestAnimationFrame(draw);const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;ctx.clearRect(0,0,w,h);if(!events.length)return;ctx.fillStyle='#0d1020';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff12';for(let i=0;i<7;i++){const y=h*.14+i*h*.105;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=flowStart?(performance.now()-flowStart)/1000/beat:0;const scale=w*.12, goldX=w*.28;ctx.strokeStyle='#f4c866';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(goldX,0);ctx.lineTo(goldX,h);ctx.stroke();events.forEach((e,i)=>{let x;if(L.wait){x=goldX+(e.start-events[pos].start)*scale*.75}else{x=goldX+(e.start-now)*scale}if(x<-80||x>w+80)return;const y=pitchY(e.note,h), ww=Math.max(16,e.beats*scale*.8);ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();if(L.labels||adaptiveHelp||i==pos){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}});markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')}
 function round(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function playTone(m){if(!audio)return;const t=audio.currentTime,f=440*Math.pow(2,(m-69)/12);const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+1.4);const o=audio.createOscillator(),o2=audio.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=audio.createGain();g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(audio.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
 soundBtn.onclick=()=>{if(!audio)audio=new(window.AudioContext||webkitAudioContext)();audio.resume();soundBtn.textContent='Sound on';playTone(60)};
@@ -403,7 +450,8 @@ menuView.addEventListener('click',e=>{
   else if(a=='completeInfo'){
     const l=findLesson(selectedLessonId),i=Number(el.dataset.step);markStepDone(l,i);selectedInfoStep=null;renderMenu()
   }
-  else if(a=='retryStep')startLessonExercise(activity.lesson,activity.step,activity.stepIndex);
+  else if(a=='retryStep')startPlayer(song,{...activity});
+  else if(a=='startRepair')startRepairDrill();
   else if(a=='resultContinue'){selectedLessonId=activity.lesson.id;selectedInfoStep=null;openMenu('lessons')}
   else if(a=='playSong'){
     genre=el.dataset.genre;songIndex=Number(el.dataset.index);levelIndex=0;buildAll()
