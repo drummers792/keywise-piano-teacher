@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keywise — Piano Teacher</title>
+<style>
+:root{
+  --bg:#10131f;--panel:#191d2d;--panel2:#222740;--ink:#f5f1e8;--muted:#a9afc5;
+  --gold:#f4c866;--rose:#ef7d92;--teal:#65d6c4;--blue:#78a9ff;--bad:#ff6f70;
+  --keyw:#fffaf0;--keyb:#14151d;--line:rgba(255,255,255,.1)
+}
+*{box-sizing:border-box} html,body{height:100%;margin:0}
+body{font-family:ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 10% -10%,#32385c 0,#10131f 42%,#080a11 100%);color:var(--ink);overflow:hidden}
+button,select{font:inherit;color:inherit} button{cursor:pointer;border:0}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:14px;max-width:1400px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:850;font-size:clamp(20px,3vw,32px);letter-spacing:.3px}
+.logo .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--rose));display:grid;place-items:center;color:#17111d;box-shadow:0 8px 30px #0008}
+.conn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:end}
+.pill{border:1px solid var(--line);background:#ffffff10;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px;white-space:nowrap}
+.btn{border-radius:14px;padding:10px 14px;background:linear-gradient(135deg,#7657ff,#3e8cff);font-weight:800;box-shadow:0 5px 18px #0005;transition:.15s transform,.15s filter}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+.btn.alt{background:#ffffff14;border:1px solid var(--line);box-shadow:none}.btn.good{background:linear-gradient(135deg,#24b99d,#4fd288)}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:10px}
+.card{background:linear-gradient(180deg,#ffffff12,#ffffff08);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 10px 30px #0004;min-width:0}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:850;margin-bottom:7px}
+select{width:100%;border:1px solid var(--line);background:#121525;color:var(--ink);border-radius:12px;padding:10px;outline:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#ffffff10;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-weight:750;font-size:13px}.chip.on{background:#f4c86622;border-color:#f4c86688;color:var(--gold)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.level{position:relative;border-radius:13px;padding:9px 6px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}.level.on{background:linear-gradient(135deg,#f4c86633,#ef7d922e);border-color:#f4c86699;color:var(--ink)}.level.locked{opacity:.45}.level small{display:block;font-weight:650;font-size:10px;margin-top:2px;color:inherit;opacity:.85}
+main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#00000022;border-radius:14px;padding:10px}.metric b{font-size:22px;color:var(--gold)}.metric span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.lesson{flex:1;min-height:0;overflow:auto}.lesson h2{margin:0 0 8px;font-size:19px}.lesson p{margin:6px 0;color:var(--muted);line-height:1.35;font-size:14px}.tip{border-left:3px solid var(--teal);padding:8px 10px;background:#65d6c412;border-radius:8px;color:#d9fffa;font-size:13px;margin-top:10px}
+.stage{position:relative;overflow:hidden;padding:0;min-height:300px}.stage canvas{display:block;width:100%;height:100%}
+.banner{position:absolute;inset:auto 14px 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}.bigNote{font-size:clamp(36px,7vw,76px);font-weight:950;color:var(--gold);text-shadow:0 8px 28px #000}.feedback{font-size:clamp(16px,2.6vw,27px);font-weight:900}.feedback.good{color:var(--teal)}.feedback.bad{color:var(--bad)}
+.keysWrap{padding:0;background:transparent;border:0;box-shadow:none;min-height:150px}.keys{position:relative;height:150px;user-select:none;touch-action:none;border-radius:18px;overflow:hidden;background:#0a0c13;border:1px solid var(--line)}
+.wkey{position:absolute;top:0;bottom:0;background:linear-gradient(#fffdf8,#e7e0d2);border:1px solid #8f897d;border-radius:0 0 7px 7px;color:#4b4a48;font-size:11px;font-weight:850;display:flex;align-items:end;justify-content:center;padding-bottom:5px;z-index:1}.bkey{position:absolute;top:0;height:61%;background:linear-gradient(#262835,#05060a);border:1px solid #000;border-radius:0 0 6px 6px;color:#bbb;font-size:9px;display:flex;align-items:end;justify-content:center;padding-bottom:4px;z-index:2}.keyhit{background:linear-gradient(#ffd985,#f2a950)!important;color:#241405!important}.keytarget{box-shadow:inset 0 -8px 0 var(--teal)}.keytarget.bkey{box-shadow:inset 0 -8px 0 var(--teal)}
+.footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;gap:10px}.footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress{height:5px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:.25s width}
+.notice{display:none;margin-top:8px;color:#ffe6a8;font-size:12px;line-height:1.35}.notice.show{display:block}.setup{margin-top:10px;background:#ffffff0c;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--muted);font-size:12px}.setup summary{cursor:pointer;color:var(--teal);font-weight:850}.setup ol{margin:7px 0 0 18px;padding:0}.setup li{margin:5px 0}.setup a{color:var(--gold)}
+@media(max-width:950px){body{overflow:auto}.app{height:auto;min-height:100%;grid-template-rows:auto auto auto auto auto}.controls{grid-template-columns:1fr}main{grid-template-columns:1fr}.side{order:2}.lesson{overflow:visible}.stage{min-height:330px;order:1}.keysWrap{position:sticky;bottom:0;z-index:5}.keys{height:132px}header{align-items:flex-start}.conn{max-width:55%}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><div class="mark">♪</div><div>Keywise<br><span style="font-size:11px;color:var(--muted);font-weight:700">gentle piano lessons</span></div></div>
+  <div class="conn">
+    <div class="pill" id="midiStatus">MIDI: not connected</div>
+    <button class="btn alt" id="bleBtn">Bluetooth MIDI</button>
+    <button class="btn alt" id="usbBtn">Windows/USB MIDI</button>
+    <button class="btn good" id="soundBtn">Enable sound</button>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="card"><div class="label">Genre</div><div class="chips" id="genres"></div></div>
+  <div class="card"><div class="label">Song</div><select id="songSelect"></select></div>
+  <div class="card"><div class="label">Difficulty transition</div><div class="levels" id="levels"></div></div>
+</section>
+
+<main>
+  <aside class="side">
+    <div class="card"><div class="label">Progress</div><div class="scoregrid">
+      <div class="metric"><b id="acc">—</b><span>accuracy</span></div>
+      <div class="metric"><b id="streak">0</b><span>streak</span></div>
+      <div class="metric"><b id="notes">0/0</b><span>notes</span></div>
+      <div class="metric"><b id="levelName">1</b><span>level</span></div>
+    </div><div class="progress"><div class="bar" id="bar"></div></div></div>
+    <div class="card lesson"><h2 id="songTitle"></h2><p id="songInfo"></p><p id="instruction"></p><div class="tip" id="tip"></div><details class="setup"><summary>iPad + piano keyboard setup</summary><ol><li>Install <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Bluefy — Web BLE Browser</a> on the iPad. Ordinary Safari cannot use Bluetooth MIDI from web pages.</li><li>Open this GitHub Pages address in Bluefy.</li><li>Put the piano keyboard in Bluetooth-MIDI pairing mode, then tap <b>Bluetooth MIDI</b> above and choose the keyboard.</li><li>Play a key. The MIDI status should change to show the note Keywise heard.</li></ol></details><div class="notice" id="iosNotice"><b>Connection help:</b> if the keyboard does not appear, confirm it supports standard Bluetooth MIDI (BLE MIDI) and is not already connected to another app or device. USB-only keyboards need the Windows/USB path instead.</div></div>
+  </aside>
+  <section class="card stage"><canvas id="canvas"></canvas><div class="banner"><div class="bigNote" id="bigNote">Ready</div><div class="feedback" id="feedback">Choose a song</div></div></section>
+</main>
+
+<section class="keysWrap"><div class="keys" id="keys"></div></section>
+<div class="footer"><span>Melodies are traditional/public-domain; these simple teaching arrangements are original and offline.</span><span>C3–B5 touch keyboard</span></div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const NOTE_NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const n=(name)=>{const m=name.match(/^([A-G])([#b]?)(-?\d)$/);let pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]];if(m[2]=='#')pc++;if(m[2]=='b')pc--;return (Number(m[3])+1)*12+pc};
+const nm=m=>NOTE_NAMES[m%12]+(Math.floor(m/12)-1);
+const seq=(text)=>text.trim().split(/\s+/).map(x=>{const [a,b]=x.split(':');return {note:n(a),beats:Number(b||1)}});
+const LIB={
+ classical:{label:'Classical',songs:[
+  {title:'Ode to Joy',by:'Ludwig van Beethoven',year:1824,diff:1,notes:seq('E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2')},
+  {title:'Minuet in G',by:'Christian Petzold, attributed to Bach',year:1725,diff:2,notes:seq('D5:1 G4:.5 A4:.5 B4:.5 C5:.5 D5:1 G4:1 G4:1 E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1 G4:1 G4:1 C5:1 D5:.5 C5:.5 B4:.5 A4:.5 B4:1 C5:.5 B4:.5 A4:.5 G4:.5 F#4:.5 G4:.5 A4:.5 B4:.5 G4:.5 B4:1.5 A4:2')},
+  {title:'Can-Can',by:'Jacques Offenbach',year:1858,diff:3,notes:seq('C5:.5 C5:.5 D5:.5 C5:.5 E5:.5 E5:.5 D5:.5 C5:.5 F5:.5 E5:.5 D5:.5 C5:.5 G4:.5 A4:.5 B4:.5 C5:.5 D5:.5 E5:.5 C5:.5 C5:.5 D5:.5 C5:.5 E5:.5 E5:.5 D5:.5 C5:.5 F5:.5 E5:.5 D5:.5 C5:.5 D5:.5 C5:.5 B4:.5 C5:1')}]},
+ folk:{label:'Folk & Traditional',songs:[
+  {title:'Amazing Grace',by:'Traditional hymn',year:1779,diff:1,notes:seq('C4:1 F4:1.5 A4:.5 F4:1.5 A4:.5 G4:2 F4:1 A4:1.5 C5:.5 A4:1.5 F4:.5 D4:2 C4:1 F4:1.5 A4:.5 F4:1.5 A4:.5 G4:1 C5:1 A4:1 F4:2')},
+  {title:'Scarborough Fair',by:'Traditional English ballad',year:1670,diff:2,notes:seq('E4:1 E4:1 E4:.5 F#4:.5 G4:1.5 E4:.5 F#4:.5 G4:.5 A4:.5 B4:2 E4:1 E4:1 B4:1.5 A4:.5 G4:.5 F#4:.5 G4:1.5 F#4:.5 E4:2')},
+  {title:'Drunken Sailor',by:'Traditional sea shanty',year:1839,diff:2,notes:seq('A4:.5 A4:.5 A4:.5 C5:.5 A4:.5 A4:.5 A4:.5 G4:.5 A4:.5 A4:.5 A4:.5 C5:.5 D5:.5 C5:.5 A4:.5 G4:.5 E4:2 D4:.5 D4:.5 D4:.5 F4:.5 D4:.5 D4:.5 D4:.5 C4:.5 D4:.5 D4:.5 D4:.5 F4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:2')},
+  {title:'House of the Rising Sun',by:'Traditional folk song',year:1900,diff:3,notes:seq('A3:1 C4:1 D4:1 F4:1 A4:1 C5:1 A4:1 F4:1 D4:1 C4:1 A3:1 E4:1 E4:1 G4:1 E4:1 C4:1 D4:1 F4:1 A4:1 F4:1 D4:2')}]},
+ christmas:{label:'Christmas',songs:[
+  {title:'Silent Night',by:'Franz Xaver Gruber',year:1818,diff:1,notes:seq('G4:1.5 A4:.5 G4:1 E4:2 G4:1.5 A4:.5 G4:1 E4:2 D5:2 D5:1 B4:2 C5:2 C5:1 G4:2 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:2')},
+  {title:'Jingle Bells',by:'James Lord Pierpont',year:1857,diff:2,notes:seq('E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2')},
+  {title:'Deck the Halls',by:'Traditional Welsh carol',year:1862,diff:3,notes:seq('C5:1.5 B4:.5 A4:1 G4:1 F4:1 G4:1 A4:1 F4:1 G4:.5 A4:.5 B4:.5 G4:.5 A4:1.5 G4:.5 F4:1 E4:2 C5:1.5 B4:.5 A4:1 G4:1 F4:1 G4:1 A4:1 F4:1 D5:.5 C5:.5 B4:.5 A4:.5 G4:1.5 F4:.5 E4:1 F4:2')}]},
+ children:{label:'First Songs',songs:[
+  {title:'Twinkle Twinkle Little Star',by:'Traditional French melody',year:1761,diff:1,notes:seq('C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2')},
+  {title:'Mary Had a Little Lamb',by:'Traditional nursery song',year:1830,diff:1,notes:seq('E4:1 D4:1 C4:1 D4:1 E4:1 E4:1 E4:2 D4:1 D4:1 D4:2 E4:1 G4:1 G4:2 E4:1 D4:1 C4:1 D4:1 E4:1 E4:1 E4:1 E4:1 D4:1 D4:1 E4:1 D4:1 C4:4')},
+  {title:'Au Clair de la Lune',by:'Traditional French song',year:1700,diff:2,notes:seq('C4:1 C4:1 C4:1 D4:1 E4:2 D4:2 C4:1 E4:1 D4:1 D4:1 C4:4 C4:1 C4:1 C4:1 D4:1 E4:2 D4:2 C4:1 E4:1 D4:1 D4:1 C4:4')}]}
+};
+const LEVELS=[
+ {name:'Listen & Find',sub:'waits · labels',speed:0,labels:true,wait:true,hints:true},
+ {name:'Steady Steps',sub:'waits · fewer hints',speed:0,labels:false,wait:true,hints:true},
+ {name:'Gentle Flow',sub:'slow scrolling',speed:28,labels:false,wait:false,hints:true},
+ {name:'Performance',sub:'tempo · no hints',speed:48,labels:false,wait:false,hints:false}
+];
+let genre='children',songIndex=0,levelIndex=0,unlocked={children:1,folk:1,classical:1,christmas:1};
+let song=null,pos=0,hits=0,attempts=0,streak=0,flowStart=0,active=false,midiAccess=null,audio=null;
+const pressed=new Set();
+function songList(){return LIB[genre].songs}
+function loadUnlock(){try{unlocked={...unlocked,...JSON.parse(localStorage.keywiseUnlock||'{}')}}catch(e){}}
+function saveUnlock(){localStorage.keywiseUnlock=JSON.stringify(unlocked)}
+function buildGenres(){genres.innerHTML='';Object.entries(LIB).forEach(([id,g])=>{const b=document.createElement('button');b.className='chip'+(id==genre?' on':'');b.textContent=g.label;b.onclick=()=>{genre=id;songIndex=0;levelIndex=Math.min(levelIndex,unlocked[id]-1);buildAll()};genres.appendChild(b)})}
+function buildSongs(){songSelect.innerHTML='';songList().forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${s.title} · ${'★'.repeat(s.diff)}`;songSelect.appendChild(o)});songSelect.value=songIndex}
+function buildLevels(){levels.innerHTML='';LEVELS.forEach((l,i)=>{const b=document.createElement('button');const locked=i>=unlocked[genre];b.className='level'+(i==levelIndex?' on':'')+(locked?' locked':'');b.innerHTML=`${i+1}. ${l.name}<small>${locked?'locked':l.sub}</small>`;b.onclick=()=>{if(!locked){levelIndex=i;startLesson()}};levels.appendChild(b)})}
+function buildAll(){buildGenres();buildSongs();buildLevels();startLesson()}
+songSelect.onchange=()=>{songIndex=Number(songSelect.value);startLesson()};
+function expand(s){let out=[],t=0;s.notes.forEach(x=>{out.push({...x,start:t,end:t+x.beats});t+=x.beats});return out}
+let events=[];
+function startLesson(){buildLevels();song=songList()[songIndex];events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=performance.now();songTitle.textContent=song.title;songInfo.textContent=`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;levelName.textContent=levelIndex+1;const L=LEVELS[levelIndex];instruction.textContent=L.wait?'Play the glowing note when you are ready. The lesson waits for you — accuracy matters more than speed.':'Follow the notes as they reach the gold line. Stay relaxed and keep a steady pulse.';tip.textContent=levelIndex==0?'Tip: use your right hand and curve your fingers. On a phone or iPad you can tap the piano keys below.':levelIndex==1?'Tip: say the rhythm aloud before playing: short-short-long is easier than guessing.':levelIndex==2?'Tip: look one note ahead rather than staring at your fingers.':'Tip: keep the melody singing. Finish the song cleanly to unlock the next transition.';feedback.textContent='Begin when ready';feedback.className='feedback';updateHud();draw();}
+function updateHud(){notes.textContent=`${pos}/${events.length}`;bar.style.width=(100*pos/events.length)+'%';acc.textContent=attempts?Math.round(100*hits/attempts)+'%':'—';$('#streak').textContent=streak}
+function current(){return events[pos]}
+function noteInRange(){return events.every(e=>e.note>=48&&e.note<=83)}
+function correct(midi){if(!active)return;attempts++;hits++;streak++;pressed.add(midi);playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
+function wrong(midi){if(!active)return;attempts++;streak=0;pressed.add(midi);playTone(midi);feedback.textContent=`That was ${nm(midi)} — try ${nm(current().note)}`;feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()}
+function finish(){active=false;const accuracy=attempts?Math.round(100*hits/attempts):0;feedback.textContent=`Finished · ${accuracy}% accuracy`;feedback.className='feedback good';bigNote.textContent='Bravo';if(accuracy>=85&&levelIndex+1<LEVELS.length&&unlocked[genre]<=levelIndex+1){unlocked[genre]=levelIndex+2;saveUnlock();buildLevels();tip.textContent=`Level ${levelIndex+2} unlocked: ${LEVELS[levelIndex+1].name}.`}updateHud()}
+function handleInput(midi){if(!active||midi<48||midi>83)return;const L=LEVELS[levelIndex];if(L.wait){midi===current().note?correct(midi):wrong(midi)}else{const now=(performance.now()-flowStart)/1000,beat=60/(90+L.speed),target=events[pos];const time=target.start*beat;if(Math.abs(now-time)<.42&&midi===target.note)correct(midi);else if(now>time+.42&&midi===target.note)correct(midi);else wrong(midi)}}
+function keyboardBuild(){const keys=$('#keys');keys.innerHTML='';const whites=[];for(let m=48;m<=83;m++)if(![1,3,6,8,10].includes(m%12))whites.push(m);const ww=100/whites.length;whites.forEach((m,i)=>{const k=document.createElement('div');k.className='wkey';k.dataset.midi=m;k.style.left=i*ww+'%';k.style.width=ww+'%';k.textContent=m==60?'C4':(m%12==0?nm(m):'');keys.appendChild(k)});for(let m=48;m<=83;m++)if([1,3,6,8,10].includes(m%12)){const before=whites.filter(x=>x<m).length;const b=document.createElement('div');b.className='bkey';b.dataset.midi=m;b.style.left=(before*ww-ww*.29)+'%';b.style.width=ww*.58+'%';keys.appendChild(b)}
+keys.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-midi]');if(el)handleInput(Number(el.dataset.midi))});}
+let k;keyboardBuild();
+function markKeys(){document.querySelectorAll('[data-midi]').forEach(el=>{const m=Number(el.dataset.midi);el.classList.toggle('keyhit',pressed.has(m));el.classList.toggle('keytarget',active&&LEVELS[levelIndex].hints&&current()&&m===current().note)})}
+setInterval(markKeys,80);
+setInterval(()=>{
+  if(!active||LEVELS[levelIndex].wait||!current())return;
+  const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=(performance.now()-flowStart)/1000;
+  if(now-current().start*beat>.55){attempts++;streak=0;pos++;feedback.textContent=`Missed ${nm(events[pos-1].note)}`;feedback.className='feedback bad';if(pos>=events.length)finish();else updateHud()}
+},100);
+document.addEventListener('keydown',e=>{const map={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75,';':76};if(map[e.key]&&!e.repeat)handleInput(map[e.key])});
+const canvas=$('#canvas'),ctx=canvas.getContext('2d');
+function resize(){const r=canvas.parentElement.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}new ResizeObserver(resize).observe(canvas.parentElement);resize();
+function pitchY(m,h){const min=55,max=80;return h*.12+(max-m)/(max-min)*h*.65}
+function draw(){requestAnimationFrame(draw);const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;ctx.clearRect(0,0,w,h);if(!events.length)return;ctx.fillStyle='#0d1020';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff12';for(let i=0;i<7;i++){const y=h*.14+i*h*.105;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=(performance.now()-flowStart)/1000/beat;const scale=w*.12, goldX=w*.28;ctx.strokeStyle='#f4c866';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(goldX,0);ctx.lineTo(goldX,h);ctx.stroke();events.forEach((e,i)=>{let x;if(L.wait){x=goldX+(e.start-events[pos].start)*scale*.75}else{x=goldX+(e.start-now)*scale}if(x<-80||x>w+80)return;const y=pitchY(e.note,h), ww=Math.max(16,e.beats*scale*.8);ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();if(L.labels||i==pos){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}});markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')}
+function round(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function playTone(m){if(!audio)return;const t=audio.currentTime,f=440*Math.pow(2,(m-69)/12);const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+1.4);const o=audio.createOscillator(),o2=audio.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=audio.createGain();g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(audio.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
+soundBtn.onclick=()=>{if(!audio)audio=new(window.AudioContext||webkitAudioContext)();audio.resume();soundBtn.textContent='Sound on';playTone(60)};
+function midiStatus(msg){$('#midiStatus').textContent='MIDI: '+msg}
+async function connectBluetoothMidi(){const SERVICE='03b80e5a-ede8-4b33-a751-6ce34ec4c700',CHAR='7772e5db-3868-4112-a1a9-f2669d106bf3';if(!navigator.bluetooth)throw new Error('Web Bluetooth unavailable');const dev=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}],optionalServices:[SERVICE]});dev.addEventListener('gattserverdisconnected',()=>midiStatus('Bluetooth disconnected'));const server=await dev.gatt.connect();const svc=await server.getPrimaryService(SERVICE);const ch=await svc.getCharacteristic(CHAR);await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',ev=>parseBleMidi(new Uint8Array(ev.target.value.buffer)));midiStatus('Bluetooth connected — play a key')}
+function parseBleMidi(a){
+  // BLE MIDI packets begin with a header byte, then timestamped MIDI messages.
+  // Only channel voice messages are needed here; note-on events drive the lesson.
+  let i=1,running=0;
+  const dataLen=st=>{const t=st&0xf0;if(t==0xc0||t==0xd0)return 1;if(t>=0x80&&t<=0xe0)return 2;if(st>=0xf8)return 0;if(st==0xf1||st==0xf3)return 1;if(st==0xf2)return 2;return -1};
+  const readMessage=st=>{
+    const len=dataLen(st);if(len<0||i+len>a.length)return false;
+    const d=a.slice(i,i+len);i+=len;
+    if((st&0xf0)==0x90&&len==2&&d[1]>0){handleInput(d[0]);midiStatus('Bluetooth heard '+nm(d[0]))}
+    return true
+  };
+  while(i<a.length){
+    if(!(a[i]&0x80)){if(!running||!readMessage(running))break;continue}
+    let status=0;
+    // Tolerate non-standard packets that omit the timestamp before a note status.
+    if((a[i]&0xf0)==0x90&&i+2<a.length&&a[i+1]<128&&a[i+2]<128){status=a[i++];running=status}
+    else{
+      i++; // timestamp byte
+      if(i>=a.length)break;
+      if(a[i]&0x80){status=a[i++];running=status}else if(running)status=running;else break
+    }
+    if(!readMessage(status))break
+  }
+}
+async function connectWebMidi(){if(!navigator.requestMIDIAccess)throw new Error('Web MIDI unavailable');midiAccess=await navigator.requestMIDIAccess({sysex:false});const inputs=[...midiAccess.inputs.values()];if(!inputs.length)throw new Error('No MIDI inputs found');inputs.forEach(inp=>inp.onmidimessage=e=>{const [st,note,vel]=e.data;if((st&0xf0)==0x90&&vel>0)handleInput(note)});midiAccess.onstatechange=()=>{const live=[...midiAccess.inputs.values()];if(live.length){midiStatus(live[0].name||'connected')}};midiStatus(inputs[0].name||'connected')}
+async function connectKind(kind){
+  try{
+    midiStatus('connecting…');
+    if(kind=='ble')await connectBluetoothMidi();else await connectWebMidi();
+  }catch(e){
+    midiStatus('unavailable');iosNotice.classList.add('show');feedback.textContent=kind=='ble'?'Bluetooth MIDI unavailable — see iPad setup below':'System MIDI unavailable — touch mode is ready';feedback.className='feedback bad'
+  }
+}
+bleBtn.onclick=()=>connectKind('ble');
+usbBtn.onclick=()=>connectKind('usb');
+if(!(navigator.bluetooth||navigator.requestMIDIAccess))iosNotice.classList.add('show');
+loadUnlock();buildAll();
+</script>
+</body>
+</html>
