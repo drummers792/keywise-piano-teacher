@@ -28,6 +28,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 select{width:100%;border:1px solid var(--line);background:#121525;color:var(--ink);border-radius:12px;padding:10px;outline:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#ffffff10;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-weight:750;font-size:13px}.chip.on{background:#f4c86622;border-color:#f4c86688;color:var(--gold)}
 .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.level{position:relative;min-width:0;overflow:hidden;border-radius:13px;padding:9px 6px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}.level.on{background:linear-gradient(135deg,#f4c86633,#ef7d922e);border-color:#f4c86699;color:var(--ink)}.level.locked{opacity:.45}.level small{display:block;font-weight:650;font-size:10px;margin-top:2px;color:inherit;opacity:.85}
+header{grid-row:1}.controls{grid-row:2}main{grid-row:3}.keysWrap{grid-row:4}.footer{grid-row:5}
 main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
 .side{display:flex;flex-direction:column;gap:10px;min-height:0}.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#00000022;border-radius:14px;padding:10px}.metric b{font-size:22px;color:var(--gold)}.metric span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .lesson{flex:1;min-height:0;overflow:auto}.lesson h2{margin:0 0 8px;font-size:19px}.lesson p{margin:6px 0;color:var(--muted);line-height:1.35;font-size:14px}.tip{border-left:3px solid var(--teal);padding:8px 10px;background:#65d6c412;border-radius:8px;color:#d9fffa;font-size:13px;margin-top:10px}
@@ -38,7 +39,8 @@ main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
 .footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;gap:10px}.footer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .progress{height:5px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:.25s width}
 .notice{display:none;margin-top:8px;color:#ffe6a8;font-size:12px;line-height:1.35}.notice.show{display:block}.setup{margin-top:10px;background:#ffffff0c;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--muted);font-size:12px}.setup summary{cursor:pointer;color:var(--teal);font-weight:850}.setup ol{margin:7px 0 0 18px;padding:0}.setup li{margin:5px 0}.setup a{color:var(--gold)}
-@media(max-width:950px){body{overflow:auto}.app{height:auto;min-height:100%;grid-template-rows:auto auto auto auto auto;padding:10px}.controls{grid-template-columns:minmax(0,1fr)}main{grid-template-columns:minmax(0,1fr)}.side{order:2}.lesson{overflow:visible}.stage{min-height:300px;order:1}.keysWrap{position:sticky;bottom:0;z-index:5}.keys{height:118px}header{display:block}.logo{margin-bottom:9px}.conn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-width:none}.conn .btn{font-size:13px;min-width:0;width:100%}.pill{display:none}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{gap:5px}.chip{padding:7px 9px}.btn{padding:9px 11px}.banner{inset:auto 10px 10px 10px}.bigNote{font-size:44px}}
+body.menu-open .controls,body.menu-open main,body.menu-open .keysWrap,body.menu-open .footer{display:none}body.lesson-playing .controls{display:none}.menuView{display:none;min-height:0}.menuView.open{display:block}.menuShell{display:grid;gap:12px}.menuHero{position:relative;overflow:hidden;padding:22px;background:linear-gradient(135deg,#7657ff33,#ef7d9222),linear-gradient(180deg,#ffffff12,#ffffff08);border:1px solid var(--line);border-radius:24px}.menuHero h1{margin:0 0 8px;font-size:clamp(28px,5vw,54px)}.menuHero p{max-width:760px;color:var(--muted);line-height:1.45;margin:0 0 16px}.menuTabs{display:flex;gap:7px;flex-wrap:wrap}.menuTab{border-radius:999px;padding:9px 13px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-weight:850}.menuTab.on{color:var(--gold);border-color:#f4c86688;background:#f4c86618}.menuGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.menuCard{padding:16px;border-radius:20px;background:linear-gradient(180deg,#ffffff12,#ffffff08);border:1px solid var(--line);min-width:0}.menuCard h3{margin:0 0 7px}.menuCard p{color:var(--muted);line-height:1.4;font-size:14px}.unit{margin-top:12px}.unitHead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 0 8px}.unitHead h2{margin:0;font-size:22px}.unitHead span{color:var(--muted);font-size:13px}.lessonRow,.stepRow{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#ffffff0c;border-radius:16px;padding:12px;margin:7px 0;color:var(--ink)}.lessonRow:not(.locked):hover,.stepRow:not(.locked):hover{background:#ffffff14}.lessonRow.locked,.stepRow.locked{opacity:.48}.badge{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:12px;background:#78a9ff22;color:var(--blue);font-weight:900}.badge.done{background:#65d6c422;color:var(--teal)}.rowMain b{display:block}.rowMain span{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.3}.rowAction{font-size:12px;color:var(--gold);font-weight:850;white-space:nowrap}.stepBody{border-left:3px solid var(--teal);background:#65d6c410;border-radius:10px;padding:10px 12px;margin:8px 0;color:#d9fffa;line-height:1.45}.resultBox{text-align:center;padding:30px 16px}.resultBox .score{font-size:clamp(48px,10vw,96px);font-weight:950;color:var(--gold)}.menuActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.miniStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}body.menu-open .app{grid-template-rows:auto minmax(0,1fr)}.menuView{grid-row:2;min-height:0}body.menu-open .menuView{overflow:auto;overscroll-behavior:contain;padding-right:2px}body.adaptive-help .keytarget{box-shadow:inset 0 -12px 0 var(--gold),0 0 22px #f4c866aa}@media(max-width:950px){.menuGrid{grid-template-columns:1fr}.miniStats{grid-template-columns:repeat(2,minmax(0,1fr))}.menuHero{padding:16px}.lessonRow,.stepRow{grid-template-columns:auto 1fr}.rowAction{grid-column:2}}
+@media(max-width:950px){body{overflow:auto}.app{height:auto;min-height:100%;grid-template-rows:auto auto auto auto auto;padding:10px}body.menu-open .app{display:block;height:auto}.menuView{overflow:visible}main{padding-bottom:112px}.controls{grid-template-columns:minmax(0,1fr)}main{grid-template-columns:minmax(0,1fr)}.side{order:2}.lesson{overflow:visible}.stage{min-height:300px;order:1}.keysWrap{position:sticky;bottom:0;z-index:5}.keys{height:104px}header{display:block}.logo{margin-bottom:9px}.conn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:auto;max-width:none}.conn .btn{font-size:13px;min-width:0;width:100%}.pill{display:none}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{gap:5px}.chip{padding:7px 9px}.btn{padding:9px 11px}.banner{inset:auto 10px 10px 10px}.bigNote{font-size:44px}}
 </style>
 </head>
 <body>
@@ -48,12 +50,15 @@ main{display:grid;grid-template-columns:280px 1fr;gap:10px;min-height:0}
   <div class="conn">
     <div class="pill" id="micStatus">Mic: off</div>
     <div class="pill" id="midiStatus">MIDI: not connected</div>
+    <button class="btn alt" id="menuBtn">Menu</button>
     <button class="btn good" id="micBtn">Listen with mic</button>
     <button class="btn alt" id="bleBtn">Bluetooth MIDI</button>
     <button class="btn alt" id="usbBtn">Windows/USB MIDI</button>
     <button class="btn good" id="soundBtn">Enable sound</button>
   </div>
 </header>
+
+<section id="menuView" class="menuView"></section>
 
 <section class="controls">
   <div class="card"><div class="label">Genre</div><div class="chips" id="genres"></div></div>
@@ -109,9 +114,57 @@ const LEVELS=[
  {name:'Gentle Flow',sub:'slow scrolling',speed:28,labels:false,wait:false,hints:true},
  {name:'Performance',sub:'tempo · no hints',speed:48,labels:false,wait:false,hints:false}
 ];
+const COURSE=[
+ {unit:'Unit 1 — First control',desc:'Posture, landmarks, finger numbers, rhythm, and a first complete song.',lessons:[
+  {id:'meet-keys',title:'Meet the keyboard',level:'Beginner',goal:'Find middle C confidently and use the black-key groups as landmarks.',steps:[
+   {type:'info',title:'Black-key landmarks',body:'Look for the repeating groups of two and three black keys. Middle C is the white key immediately to the left of the group of two black keys nearest the centre of the piano. Before playing, sit tall, relax your shoulders, and let your fingers curve naturally.'},
+   {type:'exercise',title:'Find middle C',instruction:'Use right-hand finger 1. Play each glowing note slowly. Lift the key fully before repeating a note so the microphone can hear the new attack.',notes:seq('C4:1 D4:1 C4:1 E4:1 D4:1 C4:2'),pass:70},
+   {type:'exercise',title:'Landmark hop',instruction:'Move from C to F and G without looking for every white key individually. Use the black-key groups as a map.',notes:seq('C4:1 F4:1 G4:1 F4:1 C4:2'),pass:70}
+  ]},
+  {id:'five-fingers',title:'Right-hand five-finger position',level:'Beginner',goal:'Place fingers 1–5 on C–G and move by step without squeezing.',steps:[
+   {type:'info',title:'Finger numbers',body:'Thumb is 1, index finger is 2, middle finger is 3, ring finger is 4, and little finger is 5. Rest right-hand fingers 1–5 on C-D-E-F-G. Keep the wrist level and let each finger fall under its own weight.'},
+   {type:'exercise',title:'Steps up and down',instruction:'Play the stepping pattern smoothly. Aim for even sound rather than speed.',notes:seq('C4:1 D4:1 E4:1 F4:1 G4:1 F4:1 E4:1 D4:1 C4:2'),pass:75},
+   {type:'exercise',title:'Small skips',instruction:'Use the same hand position, but skip across notes. Prepare the next finger before you need it.',notes:seq('C4:1 E4:1 D4:1 F4:1 E4:1 G4:1 E4:1 C4:2'),pass:75}
+  ]},
+  {id:'steady-rhythm',title:'Steady rhythm',level:'Beginner',goal:'Keep an even pulse and understand long and short notes.',steps:[
+   {type:'info',title:'Pulse before speed',body:'Music is organised around a steady pulse. Count “one-two-three-four” quietly while playing. A longer bar on the screen means letting the note ring for longer; it does not mean pressing harder.'},
+   {type:'exercise',title:'Even pulses',instruction:'Play these notes evenly, one clear note at a time. Leave a tiny silence between repeated or sustained sounds.',notes:seq('C4:1 E4:1 G4:1 E4:1 C4:1 E4:1 G4:2'),pass:75},
+   {type:'exercise',title:'Short and long',instruction:'Watch the note lengths as well as the note names. Let the long notes bloom before moving on.',notes:seq('C4:1 D4:1 E4:1 F4:2 E4:1 D4:1 C4:2'),pass:75}
+  ]},
+  {id:'first-twinkle',title:'First song: Twinkle',level:'Beginner',goal:'Turn landmark notes and steady rhythm into a complete melody.',steps:[
+   {type:'info',title:'Play in phrases',body:'A song is easier when you hear it in small phrases instead of isolated notes. Twinkle begins with a repeated note, so lift clearly before playing that note again. If the microphone misses a repeat, pause for a fraction longer.'},
+   {type:'exercise',title:'Opening phrase',instruction:'Play the first phrase slowly. Accuracy is more important than speed.',notes:seq('C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2'),pass:70},
+   {type:'exercise',title:'Twinkle playing test',instruction:'Play the complete song. Use the glowing notes as support and aim for at least 80% accuracy.',notes:LIB.children.songs[0].notes,pass:80}
+  ]}
+ ]},
+ {unit:'Unit 2 — Shape and coordination',desc:'Steps, skips, left-hand landmarks, simple coordination, and a classical melody.',lessons:[
+  {id:'steps-skips',title:'Steps and skips',level:'Developing',goal:'Recognise whether the hand moves to a neighbouring note or skips across one.',steps:[
+   {type:'info',title:'Melodic shape',body:'A step moves to the next white key. A skip jumps over at least one key. Before playing, look at the shape of the exercise: does it climb smoothly, jump upward, or fall back down?'},
+   {type:'exercise',title:'Stepping shape',instruction:'Follow the stepping shape without lifting your whole hand away from the keys.',notes:seq('C4:1 D4:1 E4:1 F4:1 G4:1 A4:1 G4:1 F4:1 E4:1 D4:1 C4:2'),pass:78},
+   {type:'exercise',title:'Skipping shape',instruction:'Look ahead for the skips. Keep your hand quiet while the active finger moves.',notes:seq('C4:1 E4:1 G4:1 F4:1 D4:1 F4:1 A4:1 G4:1 E4:1 C4:2'),pass:78}
+  ]},
+  {id:'left-landmarks',title:'Left-hand landmarks',level:'Developing',goal:'Find left-hand C, F, and G without collapsing the wrist.',steps:[
+   {type:'info',title:'The left-hand map',body:'The left hand uses the same keyboard map in the lower part of the piano. Let the arm float to the new position rather than twisting the wrist. Finger 1 can still find C, but the hand will feel oriented in the opposite direction.'},
+   {type:'exercise',title:'Lower steps',instruction:'Play these lower landmark notes with the left hand. Listen for a round, unforced tone.',notes:seq('C3:1 D3:1 E3:1 F3:1 G3:1 F3:1 E3:1 D3:1 C3:2'),pass:75},
+   {type:'exercise',title:'Lower landmarks',instruction:'Move between C, F, and G in the lower register. Use the black-key groups rather than counting every white key.',notes:seq('C3:1 F3:1 G3:1 F3:1 C3:2'),pass:75}
+  ]},
+  {id:'two-hands',title:'Two-hand coordination',level:'Developing',goal:'Alternate hands calmly while keeping the pulse steady.',steps:[
+   {type:'info',title:'One hand after the other',body:'Coordination does not begin with playing everything at once. First learn to hand the musical line cleanly from one hand to the other. Think of passing a baton: the next hand prepares before the current hand finishes.'},
+   {type:'exercise',title:'Hand-to-hand',instruction:'Play low notes with the left hand and high notes with the right hand. Keep the transfer smooth.',notes:seq('C3:1 E4:1 D3:1 F4:1 E3:1 G4:1 F3:1 E4:1 C3:2'),pass:75},
+   {type:'exercise',title:'Crossing the centre',instruction:'Notice how the melody crosses the centre of the keyboard. Keep your body still and let the arms move freely.',notes:seq('G3:1 C4:1 A3:1 D4:1 B3:1 E4:1 C4:1 G3:2'),pass:75}
+  ]},
+  {id:'ode-lesson',title:'Classical song: Ode to Joy',level:'Developing',goal:'Apply steps, rhythm, and phrase listening to a complete classical melody.',steps:[
+   {type:'info',title:'Hear the phrase ending',body:'Ode to Joy mostly moves by step, which makes it ideal for fluency. Listen for where each musical sentence rests. Do not rush through those resting notes.'},
+   {type:'exercise',title:'Opening phrase',instruction:'Play the opening phrase slowly. Repeated notes need a clear lift and re-attack.',notes:seq('E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:2'),pass:75},
+   {type:'exercise',title:'Ode to Joy playing test',instruction:'Play the complete melody and aim for at least 80% accuracy.',notes:LIB.classical.songs[0].notes,pass:80}
+  ]}
+ ]}
+];
 let genre='children',songIndex=0,levelIndex=0,unlocked={children:1,folk:1,classical:1,christmas:1};
 let song=null,pos=0,hits=0,attempts=0,streak=0,flowStart=0,active=false,midiAccess=null,audio=null;
 let micStream=null,micAnalyser=null,micTimer=null,micBuf=null,micHeldPc=null,micMisses=0,micCandidatePc=null,micCandidateCount=0;
+let courseProgress={},menuTab='home',selectedLessonId=null,selectedInfoStep=null,activity={type:'song'},lastResult=0;
+let errorCounts={},targetMistakes=0,firstTryHits=0,adaptiveHelp=false,pendingRepair=null;
 const pressed=new Set();
 function songList(){return LIB[genre].songs}
 function loadUnlock(){try{unlocked={...unlocked,...JSON.parse(localStorage.keywiseUnlock||'{}')}}catch(e){}}
@@ -123,16 +176,142 @@ function buildAll(){buildGenres();buildSongs();buildLevels();startLesson()}
 songSelect.onchange=()=>{songIndex=Number(songSelect.value);startLesson()};
 function expand(s){let out=[],t=0;s.notes.forEach(x=>{out.push({...x,start:t,end:t+x.beats});t+=x.beats});return out}
 let events=[];
-function startLesson(){buildLevels();song=songList()[songIndex];events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=0;songTitle.textContent=song.title;songInfo.textContent=`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;levelName.textContent=levelIndex+1;const L=LEVELS[levelIndex];instruction.textContent=L.wait?'Play the glowing note when you are ready. The lesson waits for you — accuracy matters more than speed.':'Play the first note when ready to start the clock, then follow the notes as they reach the gold line.';tip.textContent=levelIndex==0?'Tip: use your right hand and curve your fingers. Tap “Listen with mic” for a real keyboard, or tap the piano keys below.':levelIndex==1?'Tip: say the rhythm aloud before playing: short-short-long is easier than guessing.':levelIndex==2?'Tip: look one note ahead rather than staring at your fingers.':'Tip: keep the melody singing. Finish the song cleanly to unlock the next transition.';feedback.textContent='Begin when ready';feedback.className='feedback';updateHud();draw();}
+function startPlayer(item,act){
+  closeMenu();
+  activity=act;
+  if(act.type=='lesson')levelIndex=0;
+  document.body.classList.toggle('lesson-playing',act.type=='lesson');
+  buildLevels();song=item;events=expand(song);pos=0;hits=0;attempts=0;streak=0;active=true;flowStart=0;errorCounts={};targetMistakes=0;firstTryHits=0;adaptiveHelp=false;document.body.classList.remove('adaptive-help');
+  const L=LEVELS[levelIndex];
+  songTitle.textContent=act.type=='lesson'?act.step.title:song.title;
+  songInfo.textContent=act.type=='lesson'?`${act.lesson.title} · step ${act.stepIndex+1} of ${act.lesson.steps.length} · pass at ${act.pass||80}%`:`${song.by} · ${song.year}. Public-domain melody in a simple teaching arrangement.`;
+  levelName.textContent=levelIndex+1;
+  instruction.textContent=act.type=='lesson'?song.instruction:(L.wait?'Play the glowing note when you are ready. The lesson waits for you — accuracy matters more than speed.':'Play the first note when ready to start the clock, then follow the notes as they reach the gold line.');
+  tip.textContent=act.type=='lesson'?'Tip: lift clearly before repeating a note. In microphone mode, any octave is accepted during these early lessons.':levelIndex==0?'Tip: use your right hand and curve your fingers. Tap “Listen with mic” for a real keyboard, or tap the piano keys below.':levelIndex==1?'Tip: say the rhythm aloud before playing: short-short-long is easier than guessing.':levelIndex==2?'Tip: look one note ahead rather than staring at your fingers.':'Tip: keep the melody singing. Finish the song cleanly to unlock the next transition.';
+  feedback.textContent='Begin when ready';feedback.className='feedback';updateHud();draw()
+}
+function startLesson(){startPlayer(songList()[songIndex],{type:'song'})}
 function updateHud(){notes.textContent=`${pos}/${events.length}`;bar.style.width=(100*pos/events.length)+'%';acc.textContent=attempts?Math.round(100*hits/attempts)+'%':'—';$('#streak').textContent=streak}
 function current(){return events[pos]}
 function noteInRange(){return events.every(e=>e.note>=48&&e.note<=83)}
-function correct(midi){if(!active)return;attempts++;hits++;streak++;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
-function wrong(midi){if(!active)return;attempts++;streak=0;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=`That was ${nm(midi)} — try ${nm(current().note)}`;feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()}
-function finish(){active=false;const accuracy=attempts?Math.round(100*hits/attempts):0;feedback.textContent=`Finished · ${accuracy}% accuracy`;feedback.className='feedback good';bigNote.textContent='Bravo';if(accuracy>=85&&levelIndex+1<LEVELS.length&&unlocked[genre]<=levelIndex+1){unlocked[genre]=levelIndex+2;saveUnlock();buildLevels();tip.textContent=`Level ${levelIndex+2} unlocked: ${LEVELS[levelIndex+1].name}.`}updateHud()}
-function handleInput(midi){if(!active||midi<48||midi>83)return;const L=LEVELS[levelIndex];if(L.wait){midi===current().note?correct(midi):wrong(midi)}else{if(!flowStart)flowStart=performance.now();const now=(performance.now()-flowStart)/1000,beat=60/(90+L.speed),target=events[pos];const time=target.start*beat;if(Math.abs(now-time)<.42&&midi===target.note)correct(midi);else if(now>time+.42&&midi===target.note)correct(midi);else wrong(midi)}}
-function handleMicInput(midi){
+function loadCourse(){try{courseProgress=JSON.parse(localStorage.keywiseCourse||'{}')||{}}catch(e){courseProgress={}}}
+function saveCourse(){localStorage.keywiseCourse=JSON.stringify(courseProgress)}
+function allLessons(){return COURSE.flatMap((u,ui)=>u.lessons.map((l,li)=>({...l,unit:u.unit,unitIndex:ui,lessonIndex:li})))}
+function findLesson(id){return allLessons().find(l=>l.id===id)}
+function lessonProgress(id){if(!courseProgress[id])courseProgress[id]={steps:{}};return courseProgress[id]}
+function stepDone(l,i){return !!(courseProgress[l.id]&&courseProgress[l.id].steps&&courseProgress[l.id].steps[i])}
+function markStepDone(l,i){const p=lessonProgress(l.id);p.steps[i]=true;p.done=l.steps.every((_,x)=>!!p.steps[x]);saveCourse()}
+function lessonDone(l){return l.steps.every((_,i)=>stepDone(l,i))}
+function lessonCount(l){return l.steps.filter((_,i)=>stepDone(l,i)).length}
+function stepUnlocked(l,i){return i==0||stepDone(l,i-1)}
+function nextLesson(){return allLessons().find(l=>!lessonDone(l))||allLessons()[0]}
+function courseTotals(){const ls=allLessons();return{lessons:ls.length,done:ls.filter(lessonDone).length,steps:ls.reduce((a,l)=>a+l.steps.length,0),stepsDone:ls.reduce((a,l)=>a+lessonCount(l),0)}}
+function openMenu(tab){menuTab=tab;document.body.classList.add('menu-open');menuView.classList.add('open');renderMenu()}
+function closeMenu(){document.body.classList.remove('menu-open');menuView.classList.remove('open')}
+function menuTabsHtml(){return[['home','Home'],['lessons','Lessons'],['songs','Songs'],['progress','Progress']].map(([id,label])=>`<button class="menuTab${menuTab==id?' on':''}" data-action="tab" data-tab="${id}">${label}</button>`).join('')}
+function renderMenu(){
+  let content='';
+  if(menuTab=='home')content=renderHome();
+  else if(menuTab=='lessons')content=selectedLessonId?renderLessonDetail(findLesson(selectedLessonId)):renderLessonList();
+  else if(menuTab=='songs')content=renderSongMenu();
+  else if(menuTab=='progress')content=renderProgress();
+  else if(menuTab=='result')content=renderStepResult();
+  menuView.innerHTML=`<div class="menuShell"><div class="menuTabs">${menuTabsHtml()}<button class="menuTab" data-action="closeMenu">Back to playing</button></div>${content}</div>`
+}
+function renderHome(){
+  const t=courseTotals(),next=nextLesson();
+  return`<div class="menuHero"><h1>Learn piano one clear step at a time</h1><p>Keywise works as an adaptive tutor: read a short idea, practise a guided exercise, and let it build repair drills around the notes that caused trouble. Use the microphone in ordinary Safari, the touch keyboard, or MIDI where available.</p><div class="menuActions"><button class="btn good" data-action="openLesson" data-id="${next.id}">Continue: ${next.title}</button><button class="btn alt" data-action="tab" data-tab="songs">Practise songs</button></div><div class="miniStats"><div class="metric"><b>${t.done}/${t.lessons}</b><span>lessons complete</span></div><div class="metric"><b>${t.stepsDone}/${t.steps}</b><span>steps complete</span></div><div class="metric"><b>${Object.keys(unlocked).reduce((a,g)=>a+unlocked[g],0)}</b><span>song levels unlocked</span></div><div class="metric"><b>${micStream?'On':'Off'}</b><span>microphone</span></div></div></div><div class="menuGrid"><div class="menuCard"><h3>Structured lessons</h3><p>Adaptive teaching steps with locked progression, guided exercises, repair drills, and mastery thresholds.</p><button class="btn" data-action="tab" data-tab="lessons">Open lessons</button></div><div class="menuCard"><h3>Song practice</h3><p>Choose public-domain songs by genre and use the four-stage difficulty transition.</p><button class="btn" data-action="tab" data-tab="songs">Open songs</button></div><div class="menuCard"><h3>Progress</h3><p>See completed lesson steps, remaining units, and song difficulty unlocks.</p><button class="btn" data-action="tab" data-tab="progress">View progress</button></div></div>`
+}
+function renderLessonList(){
+  return COURSE.map((u,ui)=>`<div class="unit card"><div class="unitHead"><h2>${u.unit}</h2><span>${u.desc}</span></div>${u.lessons.map(l=>{const done=lessonDone(l),count=lessonCount(l);return`<button class="lessonRow" data-action="openLesson" data-id="${l.id}"><span class="badge${done?' done':''}">${done?'✓':count+'/'+l.steps.length}</span><span class="rowMain"><b>${l.title}</b><span>${l.goal}</span></span><span class="rowAction">${done?'Review':count?'Continue':'Start'}</span></button>`}).join('')}</div>`).join('')
+}
+function renderLessonDetail(l){
+  if(!l)return renderLessonList();
+  const rows=l.steps.map((st,i)=>{const done=stepDone(l,i),unlocked=stepUnlocked(l,i),expanded=selectedInfoStep==i;
+    if(expanded&&st.type=='info')return`<div class="stepRow"><span class="badge${done?' done':''}">${i+1}</span><span class="rowMain"><b>${st.title}</b><div class="stepBody">${st.body}</div><button class="btn good" data-action="completeInfo" data-step="${i}">I understand — continue</button></span><span></span></div>`;
+    return`<button class="stepRow${unlocked?'':' locked'}" ${unlocked?`data-action="startStep" data-step="${i}"`:''}><span class="badge${done?' done':''}">${done?'✓':i+1}</span><span class="rowMain"><b>${st.title}</b><span>${st.type=='info'?'Read the idea':'Guided playing exercise'}${st.pass?` · pass at ${st.pass}%`:''}</span></span><span class="rowAction">${unlocked?(st.type=='info'?'Read':'Play'):'Locked'}</span></button>`}).join('');
+  return`<div class="card"><button class="btn alt" data-action="backLessons">All lessons</button><h2>${l.title}</h2><p style="color:var(--muted)">${l.unit} · ${l.level}. ${l.goal}</p>${rows}</div>`
+}
+function renderSongMenu(){
+  return`<div class="menuHero"><h1>Song practice</h1><p>Choose a public-domain melody. Songs keep the existing difficulty transition: listening mode, fewer hints, gentle flow, then performance.</p></div>`+Object.entries(LIB).map(([gid,g])=>`<div class="unit card"><div class="unitHead"><h2>${g.label}</h2><span>${unlocked[gid]||1} of 4 difficulty stages unlocked</span></div>${g.songs.map((x,i)=>`<button class="lessonRow" data-action="playSong" data-genre="${gid}" data-index="${i}"><span class="badge">${'★'.repeat(x.diff)}</span><span class="rowMain"><b>${x.title}</b><span>${x.by} · ${x.year}</span></span><span class="rowAction">Practice</span></button>`).join('')}</div>`).join('')
+}
+function renderProgress(){
+  const t=courseTotals();
+  const units=COURSE.map(u=>{const ls=u.lessons,steps=ls.reduce((a,l)=>a+l.steps.length,0),done=ls.reduce((a,l)=>a+lessonCount(l),0);return`<div class="metric"><b>${done}/${steps}</b><span>${u.unit}</span><div class="progress"><div class="bar" style="width:${steps?100*done/steps:0}%"></div></div></div>`}).join('');
+  const songs=Object.entries(LIB).map(([gid,g])=>`<div class="metric"><b>${unlocked[gid]||1}/4</b><span>${g.label} difficulty</span></div>`).join('');
+  return`<div class="menuHero"><h1>Your progress</h1><p>Progress is stored locally on this iPad/browser. Passing exercises unlocks the next step inside each lesson.</p><div class="miniStats"><div class="metric"><b>${t.done}/${t.lessons}</b><span>lessons complete</span></div><div class="metric"><b>${t.stepsDone}/${t.steps}</b><span>steps complete</span></div><div class="metric"><b>${Math.round(100*t.stepsDone/t.steps)||0}%</b><span>course progress</span></div><div class="metric"><b>${Object.values(courseProgress).filter(x=>x.done).length}</b><span>badges earned</span></div></div></div><div class="menuGrid">${units}</div><div class="unit card"><div class="unitHead"><h2>Song difficulty unlocks</h2><span>Higher stages unlock at 85% accuracy</span></div><div class="scoregrid">${songs}</div></div>`
+}
+function weaknessList(){return Object.entries(errorCounts).map(([m,c])=>({m:Number(m),c})).sort((a,b)=>b.c-a.c)}
+function firstTryRate(){return events.length?Math.round(100*firstTryHits/events.length):0}
+function buildRepairDrill(){
+  const weak=weaknessList().slice(0,2);if(!weak.length)return null;
+  const notes=[];
+  weak.forEach(({m})=>{
+    const idx=Math.max(0,events.findIndex(e=>e.note==m));
+    const before=events[Math.max(0,idx-1)].note,after=events[Math.min(events.length-1,idx+1)].note;
+    [before,m,after,m].forEach(note=>notes.push({note,beats:1}))
+  });
+  const names=weak.map(x=>nm(x.m)).join(' and ');
+  return{title:'Repair drill: '+names,notes:notes.slice(0,12),instruction:`Keywise noticed ${names} causing trouble. Play this shorter pattern slowly three times in your head before touching the keys: prepare, play, release. The goal is confident accuracy, not speed.`}
+}
+function renderStepResult(){
+  if(activity.type!='lesson')return renderHome();
+  const l=activity.lesson,st=activity.step,pass=(activity.pass||80),passed=lastResult>=pass,complete=lessonDone(l),weak=weaknessList(),first=firstTryRate();
+  const weakText=weak.length?`Weak spot${weak.length>1?'s':''}: ${weak.slice(0,3).map(x=>nm(x.m)).join(', ')}.`:'No repeated weak spots detected.';
+  let title,body;
+  if(activity.remedial){
+    title=passed?'Weak spots repaired':'Repair drill needs another pass';
+    body=passed?'The original step is now complete. You can continue the lesson with the weak notes reinforced.':'Stay with this shorter pattern. It is better to fix the weak movement now than repeat the whole exercise blindly.'
+  }else if(passed){
+    title=complete?'Lesson complete':'Step complete';
+    body=`First-try accuracy ${first}%. ${weakText}${pendingRepair?' A short booster drill is ready if you want to strengthen it before moving on.':''}`
+  }else{
+    title='Keywise has adapted the practice';
+    body=`First-try accuracy ${first}%. ${weakText}${pendingRepair?' Start with the shorter repair drill; passing it unlocks the step, and you can repeat the full exercise later for fluency.':'Repeat the exercise slowly and aim for the target.'}`
+  }
+  return`<div class="card resultBox"><div class="score">${lastResult}%</div><h1>${title}</h1><p style="color:var(--muted)">${st.title} · target ${pass}%. ${body}</p><div class="menuActions">${pendingRepair?`<button class="btn good" data-action="startRepair">${activity.remedial?'Repeat repair drill':'Start repair drill'}</button>`:''}<button class="btn alt" data-action="retryStep">Repeat exercise</button><button class="btn" data-action="resultContinue">${complete?'Review lesson':'Continue lesson'}</button><button class="btn alt" data-action="tab" data-tab="songs">Practice songs</button></div></div>`
+}
+function startLessonExercise(l,st,i){
+  const item={title:st.title,notes:st.notes,instruction:st.instruction};
+  startPlayer(item,{type:'lesson',lesson:l,step:st,stepIndex:i,pass:st.pass||80})
+}
+function startRepairDrill(){
+  if(!pendingRepair)return;
+  startPlayer({title:pendingRepair.title,notes:pendingRepair.notes,instruction:pendingRepair.instruction},{type:'lesson',lesson:pendingRepair.lesson,step:{title:pendingRepair.title},stepIndex:pendingRepair.stepIndex,pass:80,remedial:true})
+}
+function openStepResult(accuracy){
+  lastResult=accuracy;
+  const pass=activity.pass||80,weak=weaknessList();
+  if(activity.remedial){
+    if(accuracy>=pass)markStepDone(activity.lesson,activity.stepIndex);
+    pendingRepair=null
+  }else{
+    if(accuracy>=pass)markStepDone(activity.lesson,activity.stepIndex);
+    const significant=weak.some(x=>x.c>=2)||accuracy<90;
+    const drill=weak.length&&(accuracy<pass||significant)?buildRepairDrill():null;
+    pendingRepair=drill?{...drill,lesson:activity.lesson,stepIndex:activity.stepIndex,required:accuracy<pass}:null
+  }
+  openMenu('result')
+}
+function correct(midi){if(!active)return;if(targetMistakes==0)firstTryHits++;targetMistakes=0;document.body.classList.remove('adaptive-help');attempts++;hits++;streak++;pressed.add(midi);if(!micStream)playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
+function wrong(midi){
   if(!active)return;
+  const target=current().note,diff=Math.abs(midi-target),direction=midi>target?'lower':'higher';
+  attempts++;streak=0;targetMistakes++;errorCounts[target]=(errorCounts[target]||0)+1;
+  if(targetMistakes>=2){adaptiveHelp=true;document.body.classList.add('adaptive-help');tip.textContent=`Adaptive help: stop and find ${nm(target)} before playing. Compare it with the nearest black-key group, then play it slowly once.`}
+  pressed.add(midi);if(!micStream)playTone(midi);
+  feedback.textContent=`That was ${nm(midi)} — target ${nm(target)} is ${diff} semitone${diff==1?'':'s'} ${direction}`;
+  feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()
+}
+function finish(){
+  active=false;const accuracy=attempts?Math.round(100*hits/attempts):0;
+  feedback.textContent=`Finished · ${accuracy}% accuracy`;feedback.className='feedback good';bigNote.textContent='Bravo';
+  if(activity.type=='lesson'){updateHud();setTimeout(()=>openStepResult(accuracy),650);return}
+  if(accuracy>=85&&levelIndex+1<LEVELS.length&&unlocked[genre]<=levelIndex+1){unlocked[genre]=levelIndex+2;saveUnlock();buildLevels();tip.textContent=`Level ${levelIndex+2} unlocked: ${LEVELS[levelIndex+1].name}.`}updateHud()
+}
+function handleInput(midi){if(!active||midi<48||midi>83||document.body.classList.contains('menu-open'))return;const L=LEVELS[levelIndex];if(L.wait){midi===current().note?correct(midi):wrong(midi)}else{if(!flowStart)flowStart=performance.now();const now=(performance.now()-flowStart)/1000,beat=60/(90+L.speed),target=events[pos];const time=target.start*beat;if(Math.abs(now-time)<.42&&midi===target.note)correct(midi);else if(now>time+.42&&midi===target.note)correct(midi);else wrong(midi)}}
+function handleMicInput(midi){
+  if(!active||document.body.classList.contains('menu-open'))return;
   const target=current().note,L=LEVELS[levelIndex];
   const match=midi%12==target%12; // microphone mode is octave-tolerant for early lessons
   if(L.wait){match?correct(target):wrong(midi);return}
@@ -203,18 +382,18 @@ function autoCorrelate(buf,sampleRate){
 function keyboardBuild(){const keys=$('#keys');keys.innerHTML='';const whites=[];for(let m=48;m<=83;m++)if(![1,3,6,8,10].includes(m%12))whites.push(m);const ww=100/whites.length;whites.forEach((m,i)=>{const k=document.createElement('div');k.className='wkey';k.dataset.midi=m;k.style.left=i*ww+'%';k.style.width=ww+'%';k.textContent=m==60?'C4':(m%12==0?nm(m):'');keys.appendChild(k)});for(let m=48;m<=83;m++)if([1,3,6,8,10].includes(m%12)){const before=whites.filter(x=>x<m).length;const b=document.createElement('div');b.className='bkey';b.dataset.midi=m;b.style.left=(before*ww-ww*.29)+'%';b.style.width=ww*.58+'%';keys.appendChild(b)}
 keys.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-midi]');if(el)handleInput(Number(el.dataset.midi))});}
 let k;keyboardBuild();
-function markKeys(){document.querySelectorAll('[data-midi]').forEach(el=>{const m=Number(el.dataset.midi);el.classList.toggle('keyhit',pressed.has(m));el.classList.toggle('keytarget',active&&LEVELS[levelIndex].hints&&current()&&m===current().note)})}
+function markKeys(){document.querySelectorAll('[data-midi]').forEach(el=>{const m=Number(el.dataset.midi);el.classList.toggle('keyhit',pressed.has(m));el.classList.toggle('keytarget',active&&(LEVELS[levelIndex].hints||adaptiveHelp)&&current()&&m===current().note)})}
 setInterval(markKeys,80);
 setInterval(()=>{
   if(!active||LEVELS[levelIndex].wait||!current()||!flowStart)return;
   const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=(performance.now()-flowStart)/1000;
-  if(now-current().start*beat>.55){attempts++;streak=0;pos++;feedback.textContent=`Missed ${nm(events[pos-1].note)}`;feedback.className='feedback bad';if(pos>=events.length)finish();else updateHud()}
+  if(now-current().start*beat>.55){const missed=current().note;errorCounts[missed]=(errorCounts[missed]||0)+1;attempts++;streak=0;pos++;feedback.textContent=`Missed ${nm(events[pos-1].note)}`;feedback.className='feedback bad';if(pos>=events.length)finish();else updateHud()}
 },100);
 document.addEventListener('keydown',e=>{const map={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75,';':76};if(map[e.key]&&!e.repeat)handleInput(map[e.key])});
 const canvas=$('#canvas'),ctx=canvas.getContext('2d');
 function resize(){const r=canvas.parentElement.getBoundingClientRect();canvas.width=r.width*devicePixelRatio;canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}new ResizeObserver(resize).observe(canvas.parentElement);resize();
 function pitchY(m,h){const min=55,max=80;return h*.12+(max-m)/(max-min)*h*.65}
-function draw(){requestAnimationFrame(draw);const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;ctx.clearRect(0,0,w,h);if(!events.length)return;ctx.fillStyle='#0d1020';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff12';for(let i=0;i<7;i++){const y=h*.14+i*h*.105;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=flowStart?(performance.now()-flowStart)/1000/beat:0;const scale=w*.12, goldX=w*.28;ctx.strokeStyle='#f4c866';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(goldX,0);ctx.lineTo(goldX,h);ctx.stroke();events.forEach((e,i)=>{let x;if(L.wait){x=goldX+(e.start-events[pos].start)*scale*.75}else{x=goldX+(e.start-now)*scale}if(x<-80||x>w+80)return;const y=pitchY(e.note,h), ww=Math.max(16,e.beats*scale*.8);ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();if(L.labels||i==pos){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}});markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')}
+function draw(){requestAnimationFrame(draw);const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;ctx.clearRect(0,0,w,h);if(!events.length)return;ctx.fillStyle='#0d1020';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff12';for(let i=0;i<7;i++){const y=h*.14+i*h*.105;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const L=LEVELS[levelIndex],beat=60/(90+L.speed),now=flowStart?(performance.now()-flowStart)/1000/beat:0;const scale=w*.12, goldX=w*.28;ctx.strokeStyle='#f4c866';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(goldX,0);ctx.lineTo(goldX,h);ctx.stroke();events.forEach((e,i)=>{let x;if(L.wait){x=goldX+(e.start-events[pos].start)*scale*.75}else{x=goldX+(e.start-now)*scale}if(x<-80||x>w+80)return;const y=pitchY(e.note,h), ww=Math.max(16,e.beats*scale*.8);ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();if(L.labels||adaptiveHelp||i==pos){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}});markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')}
 function round(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function playTone(m){if(!audio)return;const t=audio.currentTime,f=440*Math.pow(2,(m-69)/12);const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+1.4);const o=audio.createOscillator(),o2=audio.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=audio.createGain();g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(audio.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
 soundBtn.onclick=()=>{if(!audio)audio=new(window.AudioContext||webkitAudioContext)();audio.resume();soundBtn.textContent='Sound on';playTone(60)};
@@ -256,8 +435,30 @@ async function connectKind(kind){
 micBtn.onclick=async()=>{try{await connectMic()}catch(e){stopMic();micStatusText('unavailable');iosNotice.classList.add('show');feedback.textContent='Microphone unavailable — touch mode is ready';feedback.className='feedback bad'}};
 bleBtn.onclick=()=>connectKind('ble');
 usbBtn.onclick=()=>connectKind('usb');
+menuBtn.onclick=()=>openMenu('home');
+menuView.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const a=el.dataset.action;
+  if(a=='tab'){if(el.dataset.tab!='lessons')selectedLessonId=null;openMenu(el.dataset.tab)}
+  else if(a=='closeMenu')closeMenu();
+  else if(a=='openLesson'){selectedLessonId=el.dataset.id;selectedInfoStep=null;openMenu('lessons')}
+  else if(a=='backLessons'){selectedLessonId=null;selectedInfoStep=null;openMenu('lessons')}
+  else if(a=='startStep'){
+    const l=findLesson(selectedLessonId),i=Number(el.dataset.step),st=l.steps[i];
+    if(st.type=='info'){selectedInfoStep=i;renderMenu()}else startLessonExercise(l,st,i)
+  }
+  else if(a=='completeInfo'){
+    const l=findLesson(selectedLessonId),i=Number(el.dataset.step);markStepDone(l,i);selectedInfoStep=null;renderMenu()
+  }
+  else if(a=='retryStep')startPlayer(song,{...activity});
+  else if(a=='startRepair')startRepairDrill();
+  else if(a=='resultContinue'){selectedLessonId=activity.lesson.id;selectedInfoStep=null;openMenu('lessons')}
+  else if(a=='playSong'){
+    genre=el.dataset.genre;songIndex=Number(el.dataset.index);levelIndex=0;buildAll()
+  }
+});
 if(!(navigator.bluetooth||navigator.requestMIDIAccess))iosNotice.classList.add('show');
-loadUnlock();buildAll();
+loadUnlock();loadCourse();buildAll();openMenu('home');
 </script>
 </body>
 </html>
