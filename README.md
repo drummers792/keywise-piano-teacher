@@ -15,7 +15,7 @@ Open `https://drummers792.github.io/keywise-piano-teacher/` once GitHub Pages is
 ### iPad HTML-only microphone mode
 No extra app is required. Open the GitHub Pages URL in ordinary Safari, tap **Listen with mic**, and allow microphone access. Put the iPad near the piano keyboard, turn the keyboard volume up, and play one clear note at a time.
 
-Keywise uses browser pitch recognition and is octave-tolerant in early lessons. Microphone mode is best for the slower note-by-note levels in a quiet room; exact Bluetooth/USB MIDI remains better for fast scrolling pieces.
+Keywise uses browser pitch recognition and is octave-tolerant in early lessons. The microphone button shows a live input percentage while listening and briefly shows the heard note name when recognition works; if it stays near 1–3% during playing, move the iPad closer or increase the keyboard volume. Microphone mode is best for the slower note-by-note levels in a quiet room; exact Bluetooth/USB MIDI remains better for fast scrolling pieces.
 
 ### Optional iPad Bluetooth MIDI path
 Ordinary Safari on iPadOS does not expose Bluetooth MIDI or Web MIDI to web pages. If exact MIDI is preferred later, **Bluefy — Web BLE Browser** can provide Web Bluetooth on iPad:
