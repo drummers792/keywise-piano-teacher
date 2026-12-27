@@ -370,14 +370,14 @@ function openStepResult(accuracy){
   }
   openMenu('result')
 }
-function correct(midi){if(!active)return;if(targetMistakes==0)firstTryHits++;targetMistakes=0;document.body.classList.remove('adaptive-help');attempts++;hits++;streak++;pressed.add(midi);spawnFeedback(midi,'good');if(!micStream)playTone(midi);feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
+function correct(midi){if(!active)return;if(targetMistakes==0)firstTryHits++;targetMistakes=0;document.body.classList.remove('adaptive-help');attempts++;hits++;streak++;pressed.add(midi);spawnFeedback(midi,'good');if(!micStream)playTone(midi);if(adaptiveHelp)tip.textContent='Adaptive help: good correction. Keep the same slow, careful look-ahead for the next notes.';feedback.textContent=['Lovely','Yes','Beautiful','Steady','Exactly'][Math.floor(Math.random()*5)];feedback.className='feedback good';pos++;setTimeout(()=>pressed.delete(midi),180);if(pos>=events.length)finish();else{updateHud();draw()}}
 function wrong(midi){
   if(!active)return;
-  const target=current().note,diff=Math.abs(midi-target),direction=midi>target?'lower':'higher';
+  const targetNote=current(),target=targetNote.note,targetName=displayNote(targetNote),diff=Math.abs(midi-target),direction=midi>target?'lower':'higher';
   attempts++;streak=0;targetMistakes++;errorCounts[target]=(errorCounts[target]||0)+1;
-  if(targetMistakes>=2){adaptiveHelp=true;document.body.classList.add('adaptive-help');tip.textContent=`Adaptive help: stop and find ${nm(target)} before playing. Compare it with the nearest black-key group, then play it slowly once.`}
+  if(targetMistakes>=2){adaptiveHelp=true;document.body.classList.add('adaptive-help');tip.textContent=`Adaptive help: stop and find ${targetName} before playing. Compare it with the nearest black-key group, then play it slowly once.`}
   pressed.add(midi);spawnFeedback(midi,'bad');if(!micStream)playTone(midi);
-  feedback.textContent=`That was ${nm(midi)} — target ${nm(target)} is ${diff} semitone${diff==1?'':'s'} ${direction}`;
+  feedback.textContent=`That was ${nm(midi)} — target ${targetName} is ${diff} semitone${diff==1?'':'s'} ${direction}`;
   feedback.className='feedback bad';setTimeout(()=>pressed.delete(midi),180);updateHud();draw()
 }
 function finish(){
@@ -520,6 +520,7 @@ function staffFor(e){return e.note>=60?'treble':'bass'}
 function staffPos(e){const s=spellingParts(e),letters={C:0,D:1,E:2,F:3,G:4,A:5,B:6},abs=s.octave*7+letters[s.letter];return staffFor(e)=='treble'?abs-30:abs-18}
 function staffMetrics(h){const lineGap=Math.max(9,Math.min(14,h*.035)),trebleTop=h*.15,trebleBottom=trebleTop+4*lineGap,bassTop=trebleBottom+3.6*lineGap,bassBottom=bassTop+4*lineGap;return{lineGap,trebleTop,trebleBottom,bassTop,bassBottom}}
 function staffY(e,h){const m=staffMetrics(h),bottom=staffFor(e)=='treble'?m.trebleBottom:m.bassBottom;return bottom-staffPos(e)*m.lineGap/2}
+function displayNote(e){return(e.spelling||nm(e.note)).replace('#','♯').replace('b','♭')}
 function genreAccent(){return{modern:'#c78bff',classical:'#78a9ff',folk:'#65d6c4',christmas:'#ef7d92',children:'#f4c866'}[genre]||'#78a9ff'}
 function noteColour(i){return i<pos?'#65d6c4':i==pos?'#f4c866':genreAccent()}
 function showNoteLabel(L,i){return L.labels||adaptiveHelp||i==pos}
@@ -552,12 +553,12 @@ function drawStaffNote(e,i,x,h,L){
   if(e.beats>=2){ctx.fillStyle='#0d1020';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
   ctx.restore();
   if(e.beats%1||e.beats==3){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x+gap*.82,y,gap*.13,0,Math.PI*2);ctx.fill()}
-  if(showNoteLabel(L,i)){ctx.fillStyle=current?'#fff2bc':'#f5f1e8cc';ctx.font='800 10px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x,y+(up?gap*2.35:-gap*2.15))}
+  if(showNoteLabel(L,i)){ctx.fillStyle=current?'#fff2bc':'#f5f1e8cc';ctx.font='800 10px system-ui';ctx.textAlign='center';ctx.fillText(displayNote(e),x,y+(up?gap*2.35:-gap*2.15))}
 }
 function drawRollNote(e,i,x,h,L,scale){
   const y=pitchY(e.note,h),ww=Math.max(16,e.beats*scale*.8);
-  ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':'#78a9ff88';ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();
-  if(showNoteLabel(L,i)){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(nm(e.note),x+ww/2,y+4)}
+  ctx.fillStyle=i<pos?'#65d6c455':i==pos?'#f4c866':`${genreAccent()}88`;ctx.strokeStyle=i==pos?'#fff2bc':'#ffffff22';round(ctx,x,y-13,ww,26,9);ctx.fill();ctx.stroke();
+  if(showNoteLabel(L,i)){ctx.fillStyle=i==pos?'#191320':'#f5f1e8';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.fillText(displayNote(e),x+ww/2,y+4)}
 }
 function draw(){
   requestAnimationFrame(draw);
@@ -574,7 +575,7 @@ function draw(){
     notationMode?drawStaffNote(e,i,x,h,L):drawRollNote(e,i,x,h,L,scale)
   });
   drawParticles();
-  markKeys();bigNote.textContent=active&&current()?nm(current().note):(pos?'Done':'Ready')
+  markKeys();bigNote.textContent=active&&current()?displayNote(current()):(pos?'Done':'Ready')
 }
 function round(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function playTone(m){if(!audio)return;const t=audio.currentTime,f=440*Math.pow(2,(m-69)/12);const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+1.4);const o=audio.createOscillator(),o2=audio.createOscillator();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=audio.createGain();g2.gain.value=.2;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(audio.destination);o.start(t);o2.start(t);o.stop(t+1.5);o2.stop(t+1.5)}
