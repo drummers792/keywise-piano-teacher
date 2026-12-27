@@ -1,10 +1,10 @@
 # Keywise Piano Teacher
 
-A self-contained browser piano teacher with structured beginner-to-intermediate lessons, dedicated technical-skill units, matching song recommendations, adaptive repair drills, guided exercises, public-domain songs, touch input, microphone listening, MIDI input, scoring, progress tracking, and a four-stage song difficulty transition.
+A self-contained browser piano teacher with structured beginner-to-intermediate lessons, dedicated technical-skill units, matching song recommendations, original modern-style pieces, staff-notation and piano-roll reading views, adaptive repair drills, guided exercises, public-domain songs, touch input, microphone listening, MIDI input, scoring, progress tracking, and a four-stage song difficulty transition.
 
 ## Tutor structure
 
-Keywise opens at a menu with **Home**, **Lessons**, **Songs**, and **Progress**. Lessons contain short reading steps, guided playing exercises, adaptive weak-note repair drills, and pass thresholds. Later units teach technical skills such as finger independence, thumb turning, broken-chord shapes, rhythmic precision, hand balance, position shifts, phrasing, and performance fluency. Each technical lesson links to matching songs that reinforce the same skill. Song practice uses the public-domain library and unlockable difficulty stages. Progress is stored locally in the browser.
+Keywise opens at a menu with **Home**, **Lessons**, **Songs**, and **Progress**. Lessons contain short reading steps, guided playing exercises, adaptive weak-note repair drills, and pass thresholds. Later units teach technical skills such as finger independence, thumb turning, broken-chord shapes, rhythmic precision, hand balance, position shifts, phrasing, and performance fluency. Each technical lesson links to matching songs that reinforce the same skill. Song practice uses public-domain melodies plus Keywise-original modern pieces in pop, rock, blues, ballad, and film-score styles. Players can switch between the piano-roll view and a grand-staff notation view with visual feedback. Progress is stored locally in the browser.
 
 ## Run it
 
